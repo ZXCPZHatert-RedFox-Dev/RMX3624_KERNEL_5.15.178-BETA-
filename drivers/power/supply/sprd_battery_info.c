@@ -163,6 +163,7 @@ out:
 
 	return aging_bat_id;
 }
+EXPORT_SYMBOL_GPL(sprd_battery_get_aging_bat_id);
 #endif
 
 static bool sprd_battery_ocv_cap_table_check(struct power_supply *psy,
@@ -1079,6 +1080,7 @@ int sprd_battery_get_battery_info(struct power_supply *psy,
 
 	return 0;
 }
+EXPORT_SYMBOL_GPL(sprd_battery_get_battery_info);
 
 void sprd_battery_put_battery_info(struct power_supply *psy, struct sprd_battery_info *info)
 {
@@ -1106,6 +1108,7 @@ void sprd_battery_put_battery_info(struct power_supply *psy, struct sprd_battery
 		devm_kfree(&psy->dev, info->basp_constant_charge_voltage_max_uv_table);
 #endif
 }
+EXPORT_SYMBOL_GPL(sprd_battery_put_battery_info);
 
 void sprd_battery_find_resistance_table(struct power_supply *psy,
 					int **resistance_table, int table_len,
@@ -1142,5 +1145,6 @@ void sprd_battery_find_resistance_table(struct power_supply *psy,
 		target_table[i] = resistance_table[temp_index][i] + delta_res;
 	}
 }
+EXPORT_SYMBOL_GPL(sprd_battery_find_resistance_table);
 
 MODULE_LICENSE("GPL v2");
