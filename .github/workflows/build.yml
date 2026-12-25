@@ -10,7 +10,7 @@ jobs:
       - name: Resolve Latest AOSP Clang
         id: clang
         run: |
-          LATEST=$(curl -sL "https://https://googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/heads/main-kernel?format=TEXT" | base64 -d | grep -oE "clang-r[0-9]+" | sort -Vu | tail -n 1)
+          LATEST=$(curl -sL "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/heads/main-kernel?format=TEXT" | base64 -d | grep -oE "clang-r[0-9]+" | sort -Vu | tail -n 1)
           LATEST=${LATEST:-clang-r639965}
           echo "version=$LATEST" >> $GITHUB_OUTPUT
           echo "Resolved AOSP Clang: $LATEST"
@@ -28,7 +28,7 @@ jobs:
         run: |
           if [ ! -f ~/clang/bin/clang ]; then
             mkdir -p ~/clang
-            curl --retry 5 --retry-delay 5 --retry-all-errors -fL "https://https://googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel/${{ steps.clang.outputs.version }}.tar.gz" -o /tmp/clang.tar.gz
+            curl --retry 5 --retry-delay 5 --retry-all-errors -fL "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel/${{ steps.clang.outputs.version }}.tar.gz" -o /tmp/clang.tar.gz
             tar -xzf /tmp/clang.tar.gz -C ~/clang
             rm -f /tmp/clang.tar.gz
           fi
