@@ -785,7 +785,9 @@ static int cm_get_bat_aging_id(struct charger_manager *cm, int *aging_bat_id)
 		return ret;
 	}
 
+#ifndef OPLUS_FEATURE_CHG_BASIC
 	*aging_bat_id = sprd_battery_get_aging_bat_id(cm->charger_psy, charge_cycle);
+#endif
 	dev_info(cm->dev, "%s %d, aging_bat_id = %d\n", __func__, __LINE__, *aging_bat_id);
 
 	return ret;
@@ -7739,7 +7741,11 @@ static int cm_get_bat_info(struct charger_manager *cm, int bat_aging_id)
 	struct sprd_battery_info info = {};
 	int ret;
 
+#ifdef OPLUS_FEATURE_CHG_BASIC
+	ret = sprd_battery_get_battery_info(cm->charger_psy, &info);
+#else
 	ret = sprd_battery_get_battery_info(cm->charger_psy, &info, bat_aging_id);
+#endif
 	if (ret) {
 		dev_err(cm->dev, "failed to get battery information\n");
 		sprd_battery_put_battery_info(cm->charger_psy, &info);
