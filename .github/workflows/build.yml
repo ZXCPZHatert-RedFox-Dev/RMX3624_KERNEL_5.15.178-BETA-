@@ -1,0 +1,69 @@
+name: Build RMX3624 Official Realme 5.15.178 (Latest Clang)
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Dependencies
+        run: sudo apt-get update && sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 device-tree-compiler rsync
+      - name: Resolve Latest AOSP Clang
+        id: clang
+        run: |
+          LATEST=$(curl -sL "https://https://googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/heads/main-kernel?format=TEXT" | base64 -d | grep -oE "clang-r[0-9]+" | sort -Vu | tail -n 1)
+          LATEST=${LATEST:-clang-r639965}
+          echo "version=$LATEST" >> $GITHUB_OUTPUT
+          echo "Resolved AOSP Clang: $LATEST"
+      - name: Restore AOSP Clang & ccache
+        id: cache-all
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/clang
+            ~/.ccache
+          key: aosp-${{ steps.clang.outputs.version }}-5.15.178-${{ github.run_id }}
+          restore-keys: |
+            aosp-${{ steps.clang.outputs.version }}-5.15.178-
+      - name: Download Latest AOSP Clang
+        run: |
+          if [ ! -f ~/clang/bin/clang ]; then
+            mkdir -p ~/clang
+            curl --retry 5 --retry-delay 5 --retry-all-errors -fL "https://https://googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel/${{ steps.clang.outputs.version }}.tar.gz" -o /tmp/clang.tar.gz
+            tar -xzf /tmp/clang.tar.gz -C ~/clang
+            rm -f /tmp/clang.tar.gz
+          fi
+          ~/clang/bin/clang --version
+      - name: Save AOSP Clang Cache (Always)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/clang
+            ~/.ccache
+          key: aosp-${{ steps.clang.outputs.version }}-5.15.178-${{ github.run_id }}
+      - name: Configure 5.15.178 (gki_defconfig + sprd_gki.fragment)
+        run: |
+          export PATH="$HOME/clang/bin:$PATH"
+          mkdir -p out
+          cp arch/arm64/configs/gki_defconfig out/.config
+          ./scripts/kconfig/merge_config.sh -m -r -O out out/.config arch/arm64/configs/sprd_gki.fragment
+          ./scripts/config --file out/.config -d DEBUG_INFO_BTF -e TCP_CONG_BBR -e DEFAULT_BBR
+          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
+      - name: Build Image.gz, DTBs & Modules
+        run: |
+          export PATH="/usr/lib/ccache:$HOME/clang/bin:$PATH"
+          export CCACHE_DIR="$HOME/.ccache"
+          make -j$(nproc) O=out ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 Image.gz dtbs modules
+          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 INSTALL_MOD_PATH=modules_out modules_install
+      - name: Package Artifacts
+        run: |
+          mkdir -p dist/dtbs dist/modules
+          cp out/arch/arm64/boot/Image.gz dist/
+          find out/arch/arm64/boot/dts/sprd -name "*ums9230*" -exec cp {} dist/dtbs/ \; 2>/dev/null || true
+          find out/modules_out -name "*.ko" -exec cp {} dist/modules/ \; 2>/dev/null || true
+          ls -lh dist/ dist/dtbs/ | head -n 30
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: RMX3624-Official-5.15.178-LatestClang
+          path: dist/
