@@ -18,6 +18,7 @@ struct oplus_gauge_chip {
 	int device_type;
 	int device_type_for_vooc;
 	int capacity_pct;
+	bool gauge_init_completed;
 };
 
 struct oplus_plat_gauge_operations {
