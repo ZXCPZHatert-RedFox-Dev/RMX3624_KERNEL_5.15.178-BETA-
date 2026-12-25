@@ -47,7 +47,7 @@ jobs:
           mkdir -p out
           cp arch/arm64/configs/gki_defconfig out/.config
           ./scripts/kconfig/merge_config.sh -m -r -O out out/.config arch/arm64/configs/sprd_gki.fragment
-          ./scripts/config --file out/.config -d DEBUG_INFO_BTF -d HYBRIDSWAP_ZRAM -d HYBRIDSWAP -d HYBRIDSWAP_SWAPD -d HYBRIDSWAP_CORE -d WERROR -d DRM_WERROR -e TCP_CONG_BBR -e DEFAULT_BBR
+          ./scripts/config --file out/.config -d DEBUG_INFO_BTF -d HYBRIDSWAP_ZRAM -d HYBRIDSWAP -d HYBRIDSWAP_SWAPD -d HYBRIDSWAP_CORE -d WERROR -d DRM_WERROR -e TCP_CONG_BBR -e DEFAULT_BBR -d LTO_CLANG_FULL -e LTO_CLANG_THIN
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
       - name: Setup 15GB Swap
         run: |
