@@ -101,6 +101,7 @@ struct oplus_gauge_operations {
 	bool (*set_gauge_power_sel)(int sel);
 	bool (*check_rc_sfr)(void);
 	int (*soft_reset_rc_sfr)(void);
+	int (*get_bat_id_number)(void);
 };
 
 /****************************************
