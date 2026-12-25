@@ -88,7 +88,6 @@ int sprd_battery_parse_battery_id(struct power_supply *psy)
 
 	return id;
 }
-EXPORT_SYMBOL_GPL(sprd_battery_parse_battery_id);
 
 #ifndef OPLUS_FEATURE_CHG_BASIC
 static int sprd_battery_parse_charge_cycle(struct power_supply *psy)
