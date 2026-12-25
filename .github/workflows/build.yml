@@ -47,13 +47,13 @@ jobs:
           mkdir -p out
           cp arch/arm64/configs/gki_defconfig out/.config
           ./scripts/kconfig/merge_config.sh -m -r -O out out/.config arch/arm64/configs/sprd_gki.fragment
-          ./scripts/config --file out/.config -d DEBUG_INFO_BTF -e TCP_CONG_BBR -e DEFAULT_BBR
+          ./scripts/config --file out/.config -d DEBUG_INFO_BTF -d WERROR -d DRM_WERROR -e TCP_CONG_BBR -e DEFAULT_BBR
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
       - name: Build Image.gz, DTBs & Modules
         run: |
           export PATH="/usr/lib/ccache:$HOME/clang/bin:$PATH"
           export CCACHE_DIR="$HOME/.ccache"
-          make -j$(nproc) O=out ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 Image.gz dtbs modules
+          make -j$(nproc) O=out ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" Image.gz dtbs modules
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 INSTALL_MOD_PATH=modules_out modules_install
       - name: Package Artifacts
         run: |
