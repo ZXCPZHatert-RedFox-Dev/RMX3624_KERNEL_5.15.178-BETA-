@@ -1080,7 +1080,6 @@ int sprd_battery_get_battery_info(struct power_supply *psy,
 
 	return 0;
 }
-EXPORT_SYMBOL_GPL(sprd_battery_get_battery_info);
 
 void sprd_battery_put_battery_info(struct power_supply *psy, struct sprd_battery_info *info)
 {
