@@ -723,7 +723,7 @@ ERR_0:
     return Size_buf;
 }
 
-static unsigned int get_emmc_size(void) { return 32; }
+int get_emmc_size(void) { return 32; }
 #if 0
 static unsigned int get_emmc_size(void)
 {
