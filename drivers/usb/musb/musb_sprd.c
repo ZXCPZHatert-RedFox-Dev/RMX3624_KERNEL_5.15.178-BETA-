@@ -98,8 +98,8 @@ static const char *const state_names[] = {
 	[DRD_STATE_PERIPHERAL_DATA_DIS] = "peripheral_data_disabled",
 	[DRD_STATE_RUNTIME_SUSPENDING] = "runtime_suspending",
 };
-static inline bool oplus_get_bc12_done_sprd(void) { return true; }
-static inline int oplus_get_charger_type_sprd(void) { return 0; }
+bool oplus_get_bc12_done_sprd(void) { return true; }
+int oplus_get_charger_type_sprd(void) { return 0; }
 static void musb_sprd_release_all_request(struct musb *musb);
 static void musb_sprd_disable_all_interrupts(struct musb *musb);
 

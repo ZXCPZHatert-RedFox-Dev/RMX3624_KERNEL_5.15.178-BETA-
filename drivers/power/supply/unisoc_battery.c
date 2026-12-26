@@ -49,7 +49,7 @@ struct sprd_fgu_data *gauge_data;
 #include <linux/iio/consumer.h>
 //extern void fg_int_event(struct mtk_battery *gm, enum gauge_event evt);
 extern struct iio_channel *iio_channel_get(struct device *dev,const char *channel_name);
-static inline void oplus_gauge_init(struct oplus_gauge_chip *chip) {}
+void oplus_gauge_init(struct oplus_gauge_chip *chip) {}
 extern int oplus_chg_get_voocphy_support(void);
 extern int oplus_force_get_subboard_temp(void);
 
