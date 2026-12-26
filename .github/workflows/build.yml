@@ -47,7 +47,7 @@ jobs:
           mkdir -p out
           cp arch/arm64/configs/gki_defconfig out/.config
           ./scripts/kconfig/merge_config.sh -m -r -O out out/.config arch/arm64/configs/sprd_gki.fragment
-          ./scripts/config --file out/.config -d DEBUG_INFO_BTF -d HYBRIDSWAP_ZRAM -d HYBRIDSWAP -d HYBRIDSWAP_SWAPD -d HYBRIDSWAP_CORE -d WERROR -d DRM_WERROR -e TCP_CONG_BBR -e DEFAULT_BBR -d LTO_CLANG_FULL -e LTO_CLANG_THIN -e SCSI_UFSHCD -e SCSI_UFSHCD_PLATFORM -m SCSI_UFS_SPRD -e HQ_HARDWARE_INFO
+          ./scripts/config --file out/.config -d DEBUG_INFO_BTF -d HYBRIDSWAP_ZRAM -d HYBRIDSWAP -d HYBRIDSWAP_SWAPD -d HYBRIDSWAP_CORE -d WERROR -d DRM_WERROR -e TCP_CONG_BBR -e DEFAULT_BBR -d LTO_CLANG_FULL -e LTO_CLANG_THIN -e SCSI_UFSHCD -e SCSI_UFSHCD_PLATFORM -m SCSI_UFS_SPRD -e SCSI_UFS_CRYPTO -e PINCTRL_SPRD -e PINCTRL_SPRD_QOGIRL6 -m SPRD_HWSPINLOCK_QOGIRL6 -m SPRD_QOGIRL6_POWER_DEBUG -m REGMAP_SPRD_QOGIRL6 -m SPRD_DJTAG_QOGIRL6 -m SPRD_VSP_PW_DOMAIN -e HQ_HARDWARE_INFO
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
       - name: Setup 15GB Swap
         run: |
@@ -68,7 +68,7 @@ jobs:
         run: |
           mkdir -p dist/dtbs dist/modules
           cp out/arch/arm64/boot/Image.gz dist/
-          find out/arch/arm64/boot/dts/sprd -name "*ums9230*" -exec cp {} dist/dtbs/ \; 2>/dev/null || true
+          find out/arch/arm64/boot/dts/sprd -name "*ums9230*.dtb" -exec cp {} dist/dtbs/ \; 2>/dev/null || true
           find out/modules_out -name "*.ko" -exec cp {} dist/modules/ \; 2>/dev/null || true
           ls -lh dist/ dist/dtbs/ | head -n 30
       - name: Upload Artifacts
