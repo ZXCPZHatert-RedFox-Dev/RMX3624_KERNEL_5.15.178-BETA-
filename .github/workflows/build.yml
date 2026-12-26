@@ -68,7 +68,7 @@ jobs:
         run: |
           mkdir -p dist/dtbs dist/modules
           cp out/arch/arm64/boot/Image.gz dist/
-          find out/arch/arm64/boot/dts/sprd \( -name "*.dtb" -o -name "*.dtbo" \) -exec cp {} dist/dtbs/ \; 2>/dev/null || true
+          find out/arch/arm64/boot/dts/ -type f \( -name "*.dtb" -o -name "*.dtbo" \) -exec cp {} dist/dtbs/ \; 2>/dev/null || true
           find out/modules_out -name "*.ko" -exec cp {} dist/modules/ \; 2>/dev/null || true
           ls -lh dist/ dist/dtbs/ | head -n 30
       - name: Upload Artifacts
