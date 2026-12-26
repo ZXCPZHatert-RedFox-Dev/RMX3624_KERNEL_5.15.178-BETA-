@@ -207,7 +207,7 @@ static bool is_hulk_project(const char *prj_name)
            (strncmp(prj_name, "23714", 5) == 0) || (strncmp(prj_name, "23728", 5) == 0) || (strncmp(prj_name, "23633", 5) == 0);
 }
 
-static int hq_prj_name_setup()
+static int hq_prj_name_setup(void)
 {
 	char *prj_name = NULL;
 	char *market_name = NULL;
