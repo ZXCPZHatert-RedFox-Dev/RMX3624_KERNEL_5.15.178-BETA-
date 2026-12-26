@@ -62,13 +62,13 @@ jobs:
         run: |
           export PATH="/usr/lib/ccache:$HOME/clang/bin:$PATH"
           export CCACHE_DIR="$HOME/.ccache"
-          make -j$(nproc) O=out ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" Image.gz dtbs modules
+          make -j$(nproc) O=out ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" Image.gz dtbs modules BSP_BUILD_DT_OVERLAY=y BSP_BUILD_FAMILY=qogirl6
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 INSTALL_MOD_PATH=modules_out modules_install
       - name: Package Artifacts
         run: |
           mkdir -p dist/dtbs dist/modules
           cp out/arch/arm64/boot/Image.gz dist/
-          find out/arch/arm64/boot/dts/sprd -name "*.dtb" -exec cp {} dist/dtbs/ \; 2>/dev/null || true
+          find out/arch/arm64/boot/dts/sprd \( -name "*.dtb" -o -name "*.dtbo" \) -exec cp {} dist/dtbs/ \; 2>/dev/null || true
           find out/modules_out -name "*.ko" -exec cp {} dist/modules/ \; 2>/dev/null || true
           ls -lh dist/ dist/dtbs/ | head -n 30
       - name: Upload Artifacts
