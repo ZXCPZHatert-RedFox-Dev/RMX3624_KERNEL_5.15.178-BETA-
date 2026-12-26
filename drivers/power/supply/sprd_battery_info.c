@@ -880,7 +880,7 @@ int sprd_battery_get_battery_info(struct power_supply *psy,
 	}
 
 #ifdef OPLUS_FEATURE_CHG_BASIC
-	battery_id = fgauge_get_profile_id();
+	battery_id = 0;
 	if (battery_id < 0) {
 		dev_err(&psy->dev, "Fail to get battery_id = %d, non standard battery use default para\n", battery_id);
 		battery_id = 0;
