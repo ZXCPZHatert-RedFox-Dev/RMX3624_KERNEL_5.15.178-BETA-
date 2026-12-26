@@ -803,6 +803,7 @@ struct sprd_battery_ocv_table *sprd_battery_find_ocv2cap_table(struct sprd_batte
 	*table_len = info->battery_ocv_table_len[best_index];
 	return info->battery_ocv_table[best_index];
 }
+EXPORT_SYMBOL_GPL(sprd_battery_find_ocv2cap_table);
 
 #ifdef OPLUS_FEATURE_CHG_BASIC
 int sprd_battery_get_battery_info(struct power_supply *psy, struct sprd_battery_info *info)
