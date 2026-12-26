@@ -46,7 +46,7 @@ jobs:
           export PATH="$HOME/clang/bin:$PATH"
           mkdir -p out
           cp arch/arm64/configs/gki_defconfig out/.config
-          ARCH=arm64 ./scripts/kconfig/merge_config.sh -m -r -O out out/.config arch/arm64/configs/sprd_gki.fragment arch/arm64/configs/sprd_gki_qogirl6.fragment
+          ARCH=arm64 ./scripts/kconfig/merge_config.sh -m -r -O out out/.config arch/arm64/configs/sprd_gki.fragment
           ./scripts/config --file out/.config -d DEBUG_INFO_BTF -d HYBRIDSWAP_ZRAM -d HYBRIDSWAP -d HYBRIDSWAP_SWAPD -d HYBRIDSWAP_CORE -d WERROR -d DRM_WERROR -e TCP_CONG_BBR -e DEFAULT_BBR -d LTO_CLANG_FULL -e LTO_CLANG_THIN -e SCSI_UFSHCD -e SCSI_UFSHCD_PLATFORM -m SCSI_UFS_SPRD -e SCSI_UFS_CRYPTO -e ARCH_SPRD -e PINCTRL_SPRD -e ARCH_SPRD -e PINCTRL_SPRD_QOGIRL6 -m SPRD_HWSPINLOCK_QOGIRL6 -m SPRD_QOGIRL6_POWER_DEBUG -m REGMAP_SPRD_QOGIRL6 -m SPRD_DJTAG_QOGIRL6 -m SPRD_VSP_PW_DOMAIN -e HQ_HARDWARE_INFO -e PSTORE -e PSTORE_RAM -e PSTORE_CONSOLE
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
       - name: Setup 15GB Swap
