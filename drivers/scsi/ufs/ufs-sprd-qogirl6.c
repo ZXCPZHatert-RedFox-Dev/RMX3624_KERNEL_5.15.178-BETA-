@@ -331,57 +331,57 @@ int syscon_get_args(struct device *dev, struct ufs_sprd_host *host)
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->aon_apb_ufs_en,
 				      "aon_apb_ufs_en");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ap_ahb_ufs_clk,
 				      "ap_ahb_ufs_clk");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ap_apb_ufs_en,
 				      "ap_apb_ufs_en");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ufs_refclk_on,
 				      "ufs_refclk_on");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ahb_ufs_lp,
 				      "ahb_ufs_lp");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ahb_ufs_force_isol,
 				      "ahb_ufs_force_isol");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ahb_ufs_cb,
 				      "ahb_ufs_cb");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ahb_ufs_cb,
 				      "ahb_ufs_cb");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ahb_ufs_ies_en,
 				      "ahb_ufs_ies_en");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ahb_ufs_cg_pclkreq,
 				      "ahb_ufs_cg_pclkreq");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	ret = ufs_sprd_get_syscon_reg(dev->of_node, &priv->ap_apb_cfg_frc_on,
 				      "ap_apb_cfg_frc_on");
 	if (ret < 0)
-		return ret;
+		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
 	return ret;
 }
