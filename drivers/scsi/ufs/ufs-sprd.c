@@ -454,7 +454,7 @@ static void ufs_sprd_vh_send_cmd(void *data,
 static const struct of_device_id ufs_sprd_of_match[] = {
 	{ .compatible = "sprd,ufshc-ums9620", .data = &ufs_hba_sprd_ums9620_vops },
 	{ .compatible = "sprd,ufshc-ums9621", .data = &ufs_hba_sprd_ums9621_vops },
-	{ .compatible = "sprd,ufshc", .data = &ufs_hba_sprd_ums9230_vops },
+	{ .compatible = "sprd,ufshc", .data = &ufs_sprd_ums9230_vops },
 	{ .compatible = "sprd,ufshc-ums9230", .data = &ufs_hba_sprd_ums9230_vops },
 	{},
 };
