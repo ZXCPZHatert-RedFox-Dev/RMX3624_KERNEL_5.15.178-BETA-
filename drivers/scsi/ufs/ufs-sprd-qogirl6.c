@@ -1521,3 +1521,4 @@ const struct ufs_hba_variant_ops ufs_hba_sprd_ums9230_vops = {
 	.event_notify = ufs_sprd_update_evt_hist,
 };
 EXPORT_SYMBOL(ufs_hba_sprd_ums9230_vops);
+EXPORT_SYMBOL_GPL(ufs_sprd_ums9230_vops);
