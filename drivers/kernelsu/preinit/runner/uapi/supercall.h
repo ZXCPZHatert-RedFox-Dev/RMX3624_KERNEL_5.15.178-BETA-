@@ -5,7 +5,7 @@
 #include <linux/ioctl.h>
 #include <linux/types.h>
 
-#include "uapi/app_profile.h"
+#include "app_profile.h"
 
 // 2: allowlist v4 root profile flags
 // 3: scoped su-session driver fd
