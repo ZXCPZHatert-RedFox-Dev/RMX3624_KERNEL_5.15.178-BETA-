@@ -491,32 +491,37 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 
 	priv->vddgen0 = devm_regulator_get(dev, "vdd-vddgen0");
 	if (IS_ERR(priv->vddgen0)) {
-		dev_err(&pdev->dev, "get vdd-vddgen0 regulator failed\n");
-		return -ENODEV;
+		dev_warn(dev, "vdd-vddgen0 optional in stock dtb, assuming enabled
+");
+		priv->vddgen0 = NULL;
 	}
 
 	priv->avdd12 = devm_regulator_get(dev, "vdd-avdd12");
 	if (IS_ERR(priv->avdd12)) {
-		dev_err(&pdev->dev, "get vdd-avdd12 regulator failed\n");
-		return -ENODEV;
+		dev_warn(dev, "vdd-avdd12 optional in stock dtb, assuming enabled
+");
+		priv->avdd12 = NULL;
 	}
 
 	priv->avdd18 = devm_regulator_get(dev, "vdd-avdd18");
 	if (IS_ERR(priv->avdd18)) {
-		dev_err(&pdev->dev, "get vdd-avdd18 regulator failed\n");
-		return -ENODEV;
+		dev_warn(dev, "vdd-avdd18 optional in stock dtb, assuming enabled
+");
+		priv->avdd18 = NULL;
 	}
 
 	priv->vddcore = devm_regulator_get(dev, "vdd-vddcore");
 	if (IS_ERR(priv->vddcore)) {
-		dev_err(&pdev->dev, "get vdd-vddcore regulator failed\n");
-		return -ENODEV;
+		dev_warn(dev, "vdd-vddcore optional in stock dtb, assuming enabled
+");
+		priv->vddcore = NULL;
 	}
 
 	priv->vddmodem = devm_regulator_get(dev, "vdd-vddmodem");
 	if (IS_ERR(priv->vddmodem)) {
-		dev_err(&pdev->dev, "get vdd-vddmodem regulator failed\n");
-		return -ENODEV;
+		dev_warn(dev, "vdd-vddmodem optional in stock dtb, assuming enabled
+");
+		priv->vddmodem = NULL;
 	}
 
 	return 0;
