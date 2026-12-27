@@ -67,7 +67,7 @@ jobs:
         run: |
           export PATH="/usr/lib/ccache:$HOME/clang/bin:$PATH"
           export CCACHE_DIR="$HOME/.ccache"
-          make -j$(nproc) O=out ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" Image.gz dtbs sprd/ums9230-1h10.dtb modules BSP_BUILD_DT_OVERLAY=y BSP_BUILD_FAMILY=qogirl6
+          make -j$(nproc) O=out ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" Image.gz dtbs modules BSP_BUILD_DT_OVERLAY=y BSP_BUILD_FAMILY=qogirl6
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 INSTALL_MOD_PATH=modules_out modules_install
       - name: Package Artifacts
         run: |
