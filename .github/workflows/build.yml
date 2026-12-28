@@ -4,6 +4,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Free Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+          sudo docker image prune --all --force || true
+          df -h
       - uses: actions/checkout@v4
       - name: Install Dependencies
         run: sudo apt-get update && sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 device-tree-compiler rsync
@@ -56,10 +61,10 @@ jobs:
           ./scripts/config --file out/.config -e CONFIG_SCSI_UFSHCD -e CONFIG_SCSI_UFSHCD_PLATFORM -e CONFIG_SCSI_UFS_SPRD -e CONFIG_RPMB -e CONFIG_SPRD_SIP_SVC -e CONFIG_SPRD_SOC_ID -e CONFIG_TYPEC -e CONFIG_SPRD_TCPM -e CONFIG_USB_SC27XX_TYPEC -e CONFIG_RPMB -e CONFIG_SPRD_SIP_SVC -e CONFIG_SPRD_SOC_ID -e CONFIG_SPRD_TCPM -e CONFIG_TYPEC_SPRD -e CONFIG_SCSI_UFS_SPRD -e CONFIG_RPMB -e CONFIG_SPRD_SIP_SVC -e CONFIG_SPRD_SOC_ID -e CONFIG_TYPEC -e CONFIG_SPRD_TCPM -e CONFIG_USB_SC27XX_TYPEC -e CONFIG_RPMB -e CONFIG_SPRD_SIP_SVC -e CONFIG_SPRD_SOC_ID -e CONFIG_SPRD_TCPM -e CONFIG_TYPEC_SPRD_QOGIRL6 -e CONFIG_SPRD_PMIC_SYSCON -e CONFIG_MFD_SC27XX_PMIC -e CONFIG_REGULATOR_SC2730 -e CONFIG_SPI_SPRD -e CONFIG_SPI_SPRD_ADI -e CONFIG_I2C_SPRD -e CONFIG_PINCTRL_SPRD -e CONFIG_PINCTRL_SPRD_QOGIRL6 -e CONFIG_GPIO_SPRD -e CONFIG_GPIO_EIC_SPRD -e CONFIG_GPIO_PMIC_EIC_SPRD -e CONFIG_NVMEM_SPRD_EFUSE -e CONFIG_NVMEM_SC27XX_EFUSE -e CONFIG_SPRD_DMA -m CONFIG_MMC_SDHCI_SPRD -e CONFIG_USB_SPRD_DWC3 -e CONFIG_RTC_DRV_SPRD -e CONFIG_SPRD_WATCHDOG -e CONFIG_UNISOC_SIPC -e CONFIG_UNISOC_MAILBOX
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
           grep -E 'CONFIG_SCSI_UFS_SPRD|CONFIG_MFD_SC27XX_PMIC|CONFIG_REGULATOR_SC2730|CONFIG_NVMEM_SPRD_EFUSE' out/.config || true
-      - name: Setup 15GB Swap
+      - name: Setup 10GB Swap
         run: |
           sudo swapoff -a || true
-          sudo fallocate -l 15G /mnt/swapfile
+          sudo fallocate -l 10G /mnt/swapfile
           sudo chmod 600 /mnt/swapfile
           sudo mkswap /mnt/swapfile
           sudo swapon /mnt/swapfile
