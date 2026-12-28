@@ -28,6 +28,17 @@
 #include "ufs-sprd-debug.h"
 #include "ufs-sprd-pwr-debug.h"
 
+#include <linux/of.h>
+__weak int sprd_get_soc_id(struct device *dev, u32 *id, u32 *rev)
+{
+	if (id)
+		*id = 0x9230;
+	if (rev)
+		*rev = 0;
+	return 0;
+}
+
+
 enum SPRD_L6_UFS_DBG_INDEX {
 	L6_UFS_AP_DBG_BUS_0,
 	L6_UFS_AP_DBG_BUS_21,
