@@ -90,13 +90,13 @@ config TYPEC_QCOM_PMIC
 
 config USB_SC27XX_TYPEC
 	tristate "Unisoc SC27XX Serials PMICs Typec Controller"
+	select SPRD_TCPM
 	depends on MFD_SC27XX_PMIC || MFD_UMP96XX_PMIC || COMPILE_TEST
 	default n
 	help
 	  If PMIC chip is Unisoc SC27xx serials platform, select this configuration.
 	  Otherwise keep the default value.
 	  Select this when you want to enable Spreadtrum Type-C v1.1 module.
-	select SPRD_TCPM
 
 config USB_VIRTUAL_TYPEC
 	tristate "Unisoc Virtual Typec for Micro"
