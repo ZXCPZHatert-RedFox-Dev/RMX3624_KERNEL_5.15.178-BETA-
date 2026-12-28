@@ -47,5 +47,5 @@ obj-$(CONFIG_XILLYBUS_CLASS)	+= xillybus/
 obj-$(CONFIG_POWERNV_OP_PANEL)	+= powernv-op-panel.o
 obj-$(CONFIG_ADI)		+= adi.o
 
-obj-$(CONFIG_RPMB_INTF_DEV)	+= rpmb/
+obj-y	+= rpmb/
 
