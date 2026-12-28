@@ -2315,7 +2315,7 @@ static int __init zram_init(void)
 #ifdef CONFIG_E_SHOW_MEM
 	register_e_show_mem_notifier(&zram_e_show_mem_notifier);
 #endif
-	register_unisoc_show_mem_notifier(&zram_e_show_mem_notifier);
+// 	register_unisoc_show_mem_notifier(&zram_e_show_mem_notifier);
 	return 0;
 
 out_error:
@@ -2328,7 +2328,7 @@ static void __exit zram_exit(void)
 #ifdef CONFIG_E_SHOW_MEM
 	unregister_e_show_mem_notifier(&zram_e_show_mem_notifier);
 #endif
-	unregister_unisoc_show_mem_notifier(&zram_e_show_mem_notifier);
+// 	unregister_unisoc_show_mem_notifier(&zram_e_show_mem_notifier);
 	destroy_devices();
 }
 
