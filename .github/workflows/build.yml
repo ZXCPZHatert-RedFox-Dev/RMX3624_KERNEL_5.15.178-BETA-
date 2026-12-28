@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Dependencies
-        run: sudo apt-get update && sudo apt-get install -e bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 device-tree-compiler rsync
+        run: sudo apt-get update && sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 device-tree-compiler rsync
       - name: Resolve Latest AOSP Clang
         id: clang
         run: |
