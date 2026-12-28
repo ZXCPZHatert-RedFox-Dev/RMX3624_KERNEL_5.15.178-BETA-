@@ -28,13 +28,10 @@
 #include "ufs-sprd-debug.h"
 #include "ufs-sprd-pwr-debug.h"
 
-#include <linux/of.h>
-__weak int sprd_get_soc_id(struct device *dev, u32 *id, u32 *rev)
+__weak extern int sprd_get_soc_id(sprd_soc_id_type_t soc_id_type, u32 *id, int id_len)
 {
 	if (id)
 		*id = 0x9230;
-	if (rev)
-		*rev = 0;
 	return 0;
 }
 
