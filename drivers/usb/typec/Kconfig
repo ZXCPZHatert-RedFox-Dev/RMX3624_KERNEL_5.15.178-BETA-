@@ -96,6 +96,7 @@ config USB_SC27XX_TYPEC
 	  If PMIC chip is Unisoc SC27xx serials platform, select this configuration.
 	  Otherwise keep the default value.
 	  Select this when you want to enable Spreadtrum Type-C v1.1 module.
+	select SPRD_TCPM
 
 config USB_VIRTUAL_TYPEC
 	tristate "Unisoc Virtual Typec for Micro"
