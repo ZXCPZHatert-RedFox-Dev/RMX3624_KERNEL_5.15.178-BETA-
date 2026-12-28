@@ -214,6 +214,9 @@ config SCSI_UFS_SPRD
         depends on SCSI_UFSHCD_PLATFORM
         help
           This selects the SPRD common specific additions to UFSHCD platform driver.
+	select RPMB
+	select SPRD_SIP_SVC
+	select SPRD_SOC_ID
 
           Select this if you have UFS controller on SPRD chipset.
           If unsure, say N.
