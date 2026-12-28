@@ -211,12 +211,12 @@ config SCSI_UFS_HWMON
 
 config SCSI_UFS_SPRD
         tristate "SPRD specific common hooks to UFS controller platform driver"
-        depends on SCSI_UFSHCD_PLATFORM
-        help
-          This selects the SPRD common specific additions to UFSHCD platform driver.
 	select RPMB
 	select SPRD_SIP_SVC
 	select SPRD_SOC_ID
+        depends on SCSI_UFSHCD_PLATFORM
+        help
+          This selects the SPRD common specific additions to UFSHCD platform driver.
 
           Select this if you have UFS controller on SPRD chipset.
           If unsure, say N.
