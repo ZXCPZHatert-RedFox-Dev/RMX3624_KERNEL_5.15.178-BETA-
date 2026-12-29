@@ -67,3 +67,4 @@ obj-$(CONFIG_SPRD_SOCID)	+= sprd_soc_id.o
 obj-$(CONFIG_HQ_HARDWARE_INFO)	+= hqhardwareinfo/
 obj-$(CONFIG_OPLUS_DEVICE_IFNO)	+= device_info/
 obj-$(CONFIG_OP_RF_CABLE_MONITOR)	+= op_rf_cable_monitor.o
+obj-y += hardware_info.o
