@@ -135,6 +135,29 @@ jobs:
             -d PINCTRL_SPRD_UMS512 \
             -d PINCTRL_SPRD_UMS9620 \
             -d PINCTRL_SPRD_SC9860 \
+            -d LOCALVERSION_AUTO \
+            --set-str LOCALVERSION "-RedFox" \
+            -d PINCTRL_SPRD_SHARKL3 \
+            -d PINCTRL_SPRD_SHARKL5 \
+            -d PINCTRL_SPRD_SHARKL5PRO \
+            -d PINCTRL_SPRD_PIKE2 \
+            -d PINCTRL_SPRD_WHALE2 \
+            -d PINCTRL_SPRD_UMS512 \
+            -d PINCTRL_SPRD_UMS9620 \
+            -d PINCTRL_SPRD_SC9860 \
+            -d SPRD_SC9860_CLK \
+            -d SPRD_SC9863A_CLK \
+            -d SPRD_SHARKL3_CLK \
+            -d SPRD_SHARKL5_CLK \
+            -d SPRD_SHARKL5PRO_CLK \
+            -d SPRD_ORCA_CLK \
+            -d SPRD_UMS512_CLK \
+            -d SPRD_SHARKL5_THERMAL \
+            -d SPRD_SHARKL5PRO_THERMAL \
+            -d SPRD_UMS512_THERMAL \
+            -e PINCTRL_SPRD_QOGIRL6 \
+            -e SPRD_UMS9230_CLK \
+            -e SPRD_QOGIRL6_THERMAL \
             -e ARCH_SPRD \
             -e COMMON_CLK_SPRD \
             -e SPI \
