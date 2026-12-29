@@ -118,6 +118,10 @@ jobs:
             -d HID_SONY \
             -d EDAC \
             -d CRYPTO_DEV_ALLWINNER \
+            -d LTO_CLANG_THIN \
+            -d LTO_CLANG_FULL \
+            -d LTO \
+            -e LTO_NONE \
             -e ARCH_SPRD \
             -e COMMON_CLK_SPRD \
             -e SPRD_COMMON_CLK \
