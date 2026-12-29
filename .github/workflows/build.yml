@@ -165,6 +165,12 @@ jobs:
             -e USB_CONFIGFS_F_FFS \
             -e USB_F_FS \
             -e USB_GADGET \
+            -e GENERIC_PHY \
+            -e PHY_SPRD_UFS \
+            -e USB_CONFIGFS \
+            -e USB_CONFIGFS_F_FFS \
+            -e USB_F_FS \
+            -e USB_GADGET \
             -e COMMON_CLK_SPRD \
             -e SPI \
             -e SPI_MASTER \
