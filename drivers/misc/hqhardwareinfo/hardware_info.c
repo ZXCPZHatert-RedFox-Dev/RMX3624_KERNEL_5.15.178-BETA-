@@ -725,7 +725,7 @@ ERR_0:
 
 int __attribute__((weak)) get_emmc_size(void) { return 32; }
 #if 0
-static unsigned int __attribute__((weak)) get_emmc_size(void)
+static unsigned int get_emmc_size(void)
 {
 	unsigned int emmc_size = 32;
 	struct file *pfile = NULL;
@@ -823,7 +823,7 @@ static ssize_t show_emmc_size(struct device *dev, struct device_attribute *attr,
 {
 	int emmc_size = 0;
     unsigned long long Size_buf = 0;
-	emmc_size = __attribute__((weak)) get_emmc_size();
+	emmc_size = get_emmc_size();
 	Size_buf = get_emmc_version();
     return sprintf(buf, "EMMC:%dGB %s\n", emmc_size,emmc_buf_size);
 }
@@ -899,7 +899,7 @@ char* get_emmc_id(void)
 	unsigned int size;
 	int i;
 	char *result = "unknown";
-	size=__attribute__((weak)) get_emmc_size();
+	size=get_emmc_size();
 
 	for (i = 0; i < ARRAY_SIZE(emmc_id); i ++) {
 		if (size == emmc_id[i].size) {
@@ -916,7 +916,7 @@ static ssize_t show_flash(struct device *dev, struct device_attribute *attr, cha
     char emmc_vendor_name[32] = {0};
     int emmc_size = 0;
     get_emmc_vendor_name(emmc_vendor_name);
-    emmc_size = __attribute__((weak)) get_emmc_size();
+    emmc_size = get_emmc_size();
 	return sprintf(buf, "flash name :%s %dGB+%dGB %s" , DDR_TYPE, get_ram_size(), emmc_size,emmc_vendor_name);
 }
 
