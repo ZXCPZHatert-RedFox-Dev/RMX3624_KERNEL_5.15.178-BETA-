@@ -157,6 +157,10 @@ jobs:
             -d MEDIA_SUPPORT \
             -d NFC \
             -d USB_DWC3_SPRD \
+            -d USB_DWC3 \
+            -d USB_DWC3_GADGET \
+            -d USB_DWC3_HOST \
+            -d USB_DWC3_DUAL_ROLE \
             -d TYPEC_SPRD \
             -d TYPEC \
             -d TYPEC_SPRD \
