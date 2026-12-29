@@ -6026,7 +6026,7 @@ static void __exit sprd_fgu_driver_exit(void)
 {
 	platform_driver_unregister(&sprd_fgu_driver);
 }
-subsys_initcall(sprd_fgu_driver_init);
+module_init(sprd_fgu_driver_init);
 module_exit(sprd_fgu_driver_exit);
 
 MODULE_DESCRIPTION("Spreadtrum PMICs Fual Gauge Unit Driver");

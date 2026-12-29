@@ -68,6 +68,56 @@ jobs:
           ./scripts/config --file out/.config \
             -d LOCALVERSION_AUTO \
             --set-str LOCALVERSION "-RedFox" \
+            -d ARCH_QCOM \
+            -d ARCH_HISI \
+            -d ARCH_SUNXI \
+            -d ARCH_MEDIATEK \
+            -d ARCH_EXYNOS \
+            -d ARCH_ROCKCHIP \
+            -d ARCH_MESON \
+            -d ARCH_TEGRA \
+            -d ARCH_BCM \
+            -d ARCH_RENESAS \
+            -d ARCH_VEXPRESS \
+            -d ARCH_ZYNQMP \
+            -d ARCH_MXC \
+            -d ARCH_K3 \
+            -d ARCH_BERLIN \
+            -d ARCH_BRCMSTB \
+            -d ARCH_LAYERSCAPE \
+            -d ARCH_MVEBU \
+            -d ARCH_SEATTLE \
+            -d ARCH_STRATIX10 \
+            -d ARCH_SYNQUACER \
+            -d ARCH_THUNDER \
+            -d ARCH_UNIPHIER \
+            -d ARCH_XGENE \
+            -d SERIAL_SAMSUNG \
+            -d NET_VENDOR_BROADCOM \
+            -d NET_VENDOR_GOOGLE \
+            -d NET_VENDOR_HISILICON \
+            -d NET_VENDOR_MARVELL \
+            -d NET_VENDOR_NVIDIA \
+            -d NET_VENDOR_RENESAS \
+            -d NET_VENDOR_SAMSUNG \
+            -d NET_VENDOR_XILINX \
+            -d PCI \
+            -d VIRTUALIZATION \
+            -d NET_ETHERNET \
+            -d CAN \
+            -d INPUT_JOYSTICK \
+            -d WLAN_VENDOR_MICROCHIP \
+            -d HID_APPLE \
+            -d HID_NINTENDO \
+            -d HID_PLAYSTATION \
+            -d HID_STEAM \
+            -d HID_WIIMOTE \
+            -d HID_WACOM \
+            -d HID_LOGITECH \
+            -d HID_MICROSOFT \
+            -d HID_SONY \
+            -d EDAC \
+            -d CRYPTO_DEV_ALLWINNER \
             -e ARCH_SPRD \
             -e COMMON_CLK_SPRD \
             -e SPRD_COMMON_CLK \
