@@ -6013,21 +6013,5 @@ static struct platform_driver sprd_fgu_driver = {
 };
 
 //module_platform_driver(sprd_fgu_driver);
-static int __init sprd_fgu_driver_init(void)
-{
-
-
-    pr_err("%s:num =%d\n",__func__, __LINE__);
-
-	return platform_driver_register(&sprd_fgu_driver);
-}
-
-static void __exit sprd_fgu_driver_exit(void)
-{
-	platform_driver_unregister(&sprd_fgu_driver);
-}
-module_init(sprd_fgu_driver_init);
-module_exit(sprd_fgu_driver_exit);
-
-MODULE_DESCRIPTION("Spreadtrum PMICs Fual Gauge Unit Driver");
+module_platform_driver(sprd_fgu_driver);
 MODULE_LICENSE("GPL v2");
