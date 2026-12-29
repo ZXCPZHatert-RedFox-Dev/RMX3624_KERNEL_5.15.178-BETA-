@@ -193,7 +193,7 @@ jobs:
       - name: Package Artifacts
         run: |
           mkdir -p dist
-          cp out/arch/arm64/boot/KCFLAGS="-Wno-error" Image.gz dist/
+          cp out/arch/arm64/boot/Image.gz dist/
           cp out/.config dist/config.txt
 
       - name: Upload Artifacts
