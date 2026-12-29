@@ -122,6 +122,8 @@ jobs:
             -d LTO_CLANG_FULL \
             -d LTO \
             -e LTO_NONE \
+            -d DEBUG_INFO_BTF \
+            -d DEBUG_INFO_BTF_MODULES \
             -e ARCH_SPRD \
             -e COMMON_CLK_SPRD \
             -e SPRD_COMMON_CLK \
