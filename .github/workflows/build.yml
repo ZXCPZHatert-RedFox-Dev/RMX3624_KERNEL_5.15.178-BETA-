@@ -127,6 +127,17 @@ jobs:
             -e HQ_HARDWARE_INFO \
             -e ARCH_SPRD \
             -e COMMON_CLK_SPRD \
+            -e SPI \
+            -e SPI_MASTER \
+            -e REGMAP_SPI \
+            -e HWSPINLOCK \
+            -e HWSPINLOCK_SPRD \
+            -e SCSI \
+            -e BLK_DEV_SD \
+            -e SCSI_UFSHCD \
+            -e SCSI_UFSHCD_PLATFORM \
+            -e PHY_SPRD_UFS \
+            -e COMMON_CLK_SPRD \
             -e SPRD_COMMON_CLK \
             -e SPRD_UMS9230_CLK \
             -e PINCTRL_SPRD \
