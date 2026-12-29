@@ -5787,6 +5787,8 @@ static int sprd_fgu_sr_get_ocv(struct sprd_fgu_data *data)
 	return 0;
 }
 
+}
+
 static void sprd_fgu_sr_calib_resume_check(struct sprd_fgu_data *data)
 {
 	struct sprd_fgu_info *fgu_info = data->fgu_info;
