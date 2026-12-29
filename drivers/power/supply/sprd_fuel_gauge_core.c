@@ -6015,5 +6015,5 @@ static struct platform_driver sprd_fgu_driver = {
 };
 
 //module_platform_driver(sprd_fgu_driver);
-module_platform_driver(sprd_fgu_driver);
+//module_platform_driver(sprd_fgu_driver);
 MODULE_LICENSE("GPL v2");
