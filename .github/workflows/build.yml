@@ -125,6 +125,16 @@ jobs:
             -d DEBUG_INFO_BTF \
             -d DEBUG_INFO_BTF_MODULES \
             -e HQ_HARDWARE_INFO \
+            -d LOCALVERSION_AUTO \
+            --set-str LOCALVERSION "-RedFox" \
+            -d PINCTRL_SPRD_SHARKL3 \
+            -d PINCTRL_SPRD_SHARKL5 \
+            -d PINCTRL_SPRD_SHARKL5PRO \
+            -d PINCTRL_SPRD_PIKE2 \
+            -d PINCTRL_SPRD_WHALE2 \
+            -d PINCTRL_SPRD_UMS512 \
+            -d PINCTRL_SPRD_UMS9620 \
+            -d PINCTRL_SPRD_SC9860 \
             -e ARCH_SPRD \
             -e COMMON_CLK_SPRD \
             -e SPI \
