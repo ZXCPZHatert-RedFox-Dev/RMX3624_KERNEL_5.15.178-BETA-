@@ -57,7 +57,7 @@ jobs:
       - name: Setup ccache
         run: |
           export PATH="/tmp/clang/bin:$PATH"
-          ccache -M 8G
+          ccache -M 5G
           ccache -z
 
       - name: Configure GKI & Unisoc UMS9230
@@ -158,7 +158,7 @@ jobs:
             -e PINCTRL_SPRD_QOGIRL6 \
             -e SPRD_UMS9230_CLK \
             -e SPRD_QOGIRL6_THERMAL \
-            --set-val CONSOLE_LOGLEVEL_DEFAULT 7 --set-val LOG_BUF_SHIFT 19 --set-val PSTORE_CONSOLE_SIZE 0x40000 --set-val PSTORE_PMSG_SIZE 0x20000 -e PRINTK_TIME \
+            --set-val CONSOLE_LOGLEVEL_DEFAULT 7 --set-val LOG_BUF_SHIFT 19 --set-val PSTORE_CONSOLE_SIZE 0x40000 --set-val PSTORE_PMSG_SIZE 0x20000 -e PRINTK_TIME -d IEEE802154 -d MAC802154 -d XDP_SOCKETS -d VSOCKETS \
             -e ARCH_SPRD \
             -e REGULATOR_SC2731 \
             -e INPUT_FF_MEMLESS \
