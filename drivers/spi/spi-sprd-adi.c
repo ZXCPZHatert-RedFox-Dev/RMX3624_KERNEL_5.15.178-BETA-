@@ -934,6 +934,14 @@ static const struct of_device_id sprd_adi_of_match[] = {
 		.data = &pike2_data,
 	},
 	{
+		.compatible = "sprd,qogirl6-adi",
+		.data = &ums512_data,
+	},
+	{
+		.compatible = "sprd,sharkl5pro-adi",
+		.data = &ums512_data,
+	},
+	{
 		.compatible = "sprd,ums512-adi",
 		.data = &ums512_data,
 	},
