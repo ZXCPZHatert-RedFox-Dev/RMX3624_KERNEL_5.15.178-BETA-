@@ -293,7 +293,7 @@ jobs:
           export PATH="/tmp/clang/bin:$PATH"
           export CC="ccache clang"
           export HOSTCC="ccache clang"
-          make -j3 O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-w -Wno-error" Image.gz
+          mkdir -p /mnt/tmp && TMPDIR=/mnt/tmp make -j2 O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-w -Wno-error" Image.gz
           ccache -s
 
       - name: Package Artifacts
