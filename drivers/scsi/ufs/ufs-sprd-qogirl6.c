@@ -391,7 +391,7 @@ int syscon_get_args(struct device *dev, struct ufs_sprd_host *host)
 	if (ret < 0)
 		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
-	return ret;
+	return 0;
 }
 
 static inline int ufs_sprd_mask(void __iomem *base, u32 mask, u32 reg)
