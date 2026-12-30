@@ -8561,6 +8561,12 @@ static int ufshcd_init_clocks(struct ufs_hba *hba)
 			ret = PTR_ERR(clki->clk);
 			dev_err(dev, "%s: %s clk get failed, %d\n",
 					__func__, clki->name, ret);
+			if (!strcmp(clki->name, "ufs_refclk") || !strcmp(clki->name, "ref_clk")) {
+				dev_warn(dev, "%s: %s optional on RMX3624, skipping\n", __func__, clki->name);
+				clki->clk = NULL;
+				ret = 0;
+				continue;
+			}
 			goto out;
 		}
 
