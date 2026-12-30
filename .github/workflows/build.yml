@@ -66,7 +66,7 @@ jobs:
           mkdir -p out
           ARCH=arm64 LLVM=1 LLVM_IAS=1 ./scripts/kconfig/merge_config.sh -m -O out arch/arm64/configs/gki_defconfig arch/arm64/configs/sprd_gki.fragment
           ./scripts/config --file out/.config \
-          -e UNISOC_DISP -e DRM_SPRD_DPU0 -e DRM_SPRD_DSI -e UNISOC_TRUSTY_VIRTIO_IPC -d DRM_SPRD_DUMMY \
+          -e UNISOC_PLATFORM -e UNISOC_DISP -e DRM_SPRD_DPU0 -e DRM_SPRD_DSI -e UNISOC_TRUSTY_VIRTIO_IPC -e SPRD_USBPINMUX -e SPRD_USBPINMUX_QOGIRL6_CTRL -d DRM_SPRD_DUMMY \
             -d LOCALVERSION_AUTO \
             --set-str LOCALVERSION "-RedFox" \
             -d ARCH_QCOM \
