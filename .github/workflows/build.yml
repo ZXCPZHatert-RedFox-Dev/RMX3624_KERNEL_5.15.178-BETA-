@@ -159,6 +159,29 @@ jobs:
             -e SPRD_UMS9230_CLK \
             -e SPRD_QOGIRL6_THERMAL \
             -e ARCH_SPRD \
+            -e SCSI_UFSHCD_DWC \
+            -e SCSI_UFS_DWC_TC_PLATFORM \
+            -e PHY_SPRD_USB \
+            -e PHY_SPRD_USB3 \
+            -e SPRD_USB_PHY \
+            -e USB_MUSB_HDRC \
+            -e USB_MUSB_GADGET \
+            -e USB_MUSB_SPRD \
+            -e SPRD_SYSTIMER \
+            -e SPRD_TIMER \
+            -e SPRD_MAILBOX \
+            -e SPRD_MBOX_R2P0 \
+            -e SPRD_SIPC \
+            -e SPRD_SIPC_SPIPE \
+            -e SPRD_SIPC_SBUF \
+            -e SPRD_SIPC_SMSG \
+            -e REGULATOR_SC27XX \
+            -e REGULATOR_SC2730 \
+            -e NVMEM_SPRD_EFUSE \
+            -e SC27XX_EFUSE \
+            -e SPRD_PMIC_GLB \
+            -e SPRD_REBOOT_CMD \
+            -e SPRD_EMERGENCY_RESTART \
             -e GENERIC_PHY \
             -e PHY_SPRD_UFS \
             -e USB_CONFIGFS \
