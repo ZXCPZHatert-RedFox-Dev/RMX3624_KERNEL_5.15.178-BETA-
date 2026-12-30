@@ -289,6 +289,10 @@ jobs:
           export PATH="/tmp/clang/bin:$PATH"
           export CC="ccache clang"
           export HOSTCC="ccache clang"
+          make -j$(nproc) O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" dtbs
+          ./out/scripts/dtc/fdtoverlay -i out/arch/arm64/boot/dts/sprd/ums9230-base.dtb -o drivers/of/redfox_ums9230_1h10.dtb out/arch/arm64/boot/dts/sprd/ums9230-1h10-overlay.dtbo
+          dd if=/dev/zero bs=1 count=65536 >> drivers/of/redfox_ums9230_1h10.dtb
+          python3 -c 'import struct; d=bytearray(open("drivers/of/redfox_ums9230_1h10.dtb","rb").read()); struct.pack_into(">I", d, 4, len(d)); open("drivers/of/redfox_ums9230_1h10.dtb","wb").write(d)'
           make -j$(nproc) O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" Image.gz
           ccache -s
 
