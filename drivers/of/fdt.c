@@ -1321,37 +1321,9 @@ void __init early_init_dt_scan_nodes(void)
 	early_init_dt_check_for_usable_mem_range();
 }
 
-extern char __redfox_dtb_start[];
-extern char __redfox_dtb_end[];
-asm(".section .init.rodata, \"a\"\n"
-    ".balign 8\n"
-    "__redfox_dtb_start:\n"
-    ".incbin \"drivers/of/redfox_ums9230_1h10.dtb\"\n"
-    "__redfox_dtb_end:\n"
-    ".previous\n");
-
 bool __init early_init_dt_scan(void *params)
 {
 	bool status;
-	void *rf_dtb = __redfox_dtb_start;
-
-	if (params && fdt_check_header(params) == 0 && fdt_check_header(rf_dtb) == 0) {
-		int src_chosen = fdt_path_offset(params, "/chosen");
-		int dst_chosen = fdt_path_offset(rf_dtb, "/chosen");
-		if (dst_chosen < 0)
-			dst_chosen = fdt_add_subnode(rf_dtb, 0, "chosen");
-		if (src_chosen >= 0 && dst_chosen >= 0) {
-			const char *props[] = {"bootargs", "linux,initrd-start", "linux,initrd-end", "kaslr-seed", NULL};
-			int i;
-			for (i = 0; props[i]; i++) {
-				int len = 0;
-				const void *val = fdt_getprop(params, src_chosen, props[i], &len);
-				if (val && len > 0)
-					fdt_setprop(rf_dtb, dst_chosen, props[i], val, len);
-			}
-		}
-		params = rf_dtb;
-	}
 
 	status = early_init_dt_verify(params);
 	if (!status)
