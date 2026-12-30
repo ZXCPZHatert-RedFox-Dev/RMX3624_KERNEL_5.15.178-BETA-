@@ -919,7 +919,6 @@ static int ufs_sprd_hce_enable_notify(struct ufs_hba *hba,
 	}
 
 	return err;
-#endif
 }
 
 static int ufs_sprd_pwr_change_notify(struct ufs_hba *hba,
