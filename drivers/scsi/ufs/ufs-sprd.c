@@ -143,7 +143,7 @@ int ufs_sprd_get_syscon_reg(struct device_node *np, struct syscon_ufs *reg,
 	if (IS_ERR(regmap) && strcmp(name, "ufs_refclk_on") == 0)
 		regmap = syscon_regmap_lookup_by_phandle_args(np, "ufs_refclk_en", 2, syscon_args);
 	if (IS_ERR(regmap) && (strcmp(name, "ufs_refclk_en") == 0 || strcmp(name, "ufs_refclk_on") == 0)) {
-		reg_info->regmap = NULL;
+		reg->regmap = NULL;
 		return 0;
 	}
 	if (IS_ERR(regmap)) {
