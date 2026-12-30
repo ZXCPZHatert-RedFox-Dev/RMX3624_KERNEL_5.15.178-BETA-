@@ -14,6 +14,7 @@
 #include <linux/reset.h>
 #if IS_ENABLED(CONFIG_SCSI_UFS_CRYPTO)
 #include <linux/sprd_sip_svc.h>
+#endif
 
 #include "ufshcd.h"
 #include "ufshcd-pltfrm.h"
@@ -451,6 +452,7 @@ static int ufs_sprd_priv_pre_init(struct device *dev,
 
 	ret = svc_handle->storage_ops.ufs_crypto_enable();
 	pr_err("smc: enable cfg, ret:0x%x", ret);
+#endif
 
 	return ret;
 }
@@ -541,6 +543,7 @@ static int ufs_sprd_init(struct ufs_hba *hba)
 	hba->host->hostt->ioctl = ufshcd_sprd_ioctl;
 #ifdef CONFIG_COMPAT
 	hba->host->hostt->compat_ioctl = ufshcd_sprd_ioctl;
+#endif
 
 	ufs_sprd_dbg_regs_hist_register(hba, N6L_UFS_DBG_REGS_MAX, n6l_dbg_regs_name);
 	ufs_sprd_debug_init(hba);
@@ -915,6 +918,7 @@ static int ufs_sprd_hce_enable_notify(struct ufs_hba *hba,
 
 		ret = svc_handle->storage_ops.ufs_crypto_enable();
 		pr_err("smc: enable cfg, ret:0x%x", ret);
+#endif
 		break;
 	case POST_CHANGE:
 		err = ufs_sprd_phy_init(hba);
@@ -1236,11 +1240,8 @@ static int ufs_sprd_program_key(struct ufs_hba *hba,
 #ifndef CONFIG_SCSI_UFS_CRYPTO
 	return 0;
 #else
-#ifndef CONFIG_SCSI_UFS_CRYPTO
-	return 0;
-#else
 	int i;
-		u32 slot_offset = hba->crypto_cfg_register + slot * sizeof(*cfg);
+	u32 slot_offset = hba->crypto_cfg_register + slot * sizeof(*cfg);
 	int err = 0;
 
 	if (hba->curr_dev_pwr_mode == UFS_POWERDOWN_PWR_MODE)
@@ -1251,9 +1252,7 @@ static int ufs_sprd_program_key(struct ufs_hba *hba,
 	for (i = 0; i < 16; i++) {
 		ufshcd_writel(hba, le32_to_cpu(cfg->reg_val[i]),
 			      slot_offset + i * sizeof(cfg->reg_val[0]));
-#endif
-#endif
-}
+	}
 	/* Write dword 17 */
 	ufshcd_writel(hba, le32_to_cpu(cfg->reg_val[17]),
 		      slot_offset + 17 * sizeof(cfg->reg_val[0]));
@@ -1262,6 +1261,7 @@ static int ufs_sprd_program_key(struct ufs_hba *hba,
 		      slot_offset + 16 * sizeof(cfg->reg_val[0]));
 out:
 	return err;
+#endif
 }
 
 static int ufs_sprd_apply_dev_quirks(struct ufs_hba *hba)
@@ -1374,5 +1374,6 @@ const struct ufs_hba_variant_ops ufs_hba_sprd_ums9621_vops = {
 	.apply_dev_quirks = ufs_sprd_apply_dev_quirks,
 #if IS_ENABLED(CONFIG_SPRD_DEBUG)
 	.print_gic_reg = ufs_sprd_print_gic_reg,
+#endif
 };
 EXPORT_SYMBOL(ufs_hba_sprd_ums9621_vops);
