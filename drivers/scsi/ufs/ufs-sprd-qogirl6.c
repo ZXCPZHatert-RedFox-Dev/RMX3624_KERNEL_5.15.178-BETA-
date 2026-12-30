@@ -432,7 +432,7 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 		dev_err(dev, "%s get ufs_rst failed, err%ld\n",
 			__func__, PTR_ERR(priv->ap_apb_ufs_rst));
 		priv->ap_apb_ufs_rst = NULL;
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	priv->ap_apb_ufs_glb_rst = devm_reset_control_get(dev, "ufs_glb_rst");
@@ -440,7 +440,7 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 		dev_err(dev, "%s get ufs_glb_rst failed, err%ld\n",
 			__func__, PTR_ERR(priv->ap_apb_ufs_glb_rst));
 		priv->ap_apb_ufs_glb_rst = NULL;
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	priv->ufs_cali_lanes = ufs_efuse_calib_data(pdev,
@@ -464,7 +464,7 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 					IORESOURCE_MEM, "ufs_analog_reg");
 	if (!res) {
 		dev_err(dev, "Missing ufs_analog_reg register resource\n");
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	priv->ufs_analog_reg = devm_ioremap(dev, res->start, resource_size(res));
@@ -472,14 +472,14 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 		dev_err(dev, "%s: could not map ufs_analog_reg, err %ld\n",
 			__func__, PTR_ERR(priv->ufs_analog_reg));
 		priv->ufs_analog_reg = NULL;
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	res = platform_get_resource_byname(pdev,
 			IORESOURCE_MEM, "aon_apb_reg");
 	if (!res) {
 		dev_err(dev, "Missing aon_apb_reg register resource\n");
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	priv->aon_apb_reg = devm_ioremap(dev, res->start,
