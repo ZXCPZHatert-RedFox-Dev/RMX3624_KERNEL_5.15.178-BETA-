@@ -1164,7 +1164,7 @@ link_retry:
 	ufshcd_release(hba);
 
 	if (ret)
-		dev_dbg(hba->dev, "dme-link-startup: error code %d\n", ret);
+		dev_err(hba->dev, "dme-link-startup: error code %d\n", ret);
 
 	if (!ret && !(ufshcd_readl(hba, REG_CONTROLLER_STATUS) & DEVICE_PRESENT)) {
 		ufshcd_update_evt_hist(hba, UFS_EVT_LINK_STARTUP_FAIL, 0);

@@ -194,7 +194,7 @@ static int samsung_ufs_phy_clks_init(struct samsung_ufs_phy *phy)
 		return ret;
 	}
 
-	dev_dbg(phy->dev, "UFS MPHY ref_clk_rate = %ld\n", clk_get_rate(phy->ref_clk));
+	dev_err(phy->dev, "UFS MPHY ref_clk_rate = %ld\n", clk_get_rate(phy->ref_clk));
 
 	return 0;
 }
