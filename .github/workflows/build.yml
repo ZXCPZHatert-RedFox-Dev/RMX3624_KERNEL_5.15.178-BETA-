@@ -281,9 +281,9 @@ jobs:
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
           grep -E "CONFIG_(LOCALVERSION|ARCH_SPRD|COMMON_CLK_SPRD|SPRD_COMMON_CLK|SPRD_UMS9230_CLK|PINCTRL_SPRD|SPI_SPRD_ADI|MFD_SC27XX_PMIC|REGULATOR_SC2730|SCSI_UFS_SPRD|EROFS_FS_ZIP|USB_MUSB_SPRD)" out/.config
 
-      - name: Setup 10GB Swap
+      - name: Setup 5GB Swap
         run: |
-          sudo fallocate -l 10G /mnt/swapfile
+          sudo fallocate -l 5G /mnt/swapfile
           sudo chmod 600 /mnt/swapfile
           sudo mkswap /mnt/swapfile
           sudo swapon /mnt/swapfile
@@ -293,7 +293,7 @@ jobs:
           export PATH="/tmp/clang/bin:$PATH"
           export CC="ccache clang"
           export HOSTCC="ccache clang"
-          make -j$(nproc) O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-w -Wno-error" Image.gz
+          make -j3 O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-w -Wno-error" Image.gz
           ccache -s
 
       - name: Package Artifacts
