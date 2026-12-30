@@ -253,7 +253,7 @@ jobs:
             -e F2FS_FS \
             -e F2FS_FS_SECURITY \
             -e F2FS_FS_ENCRYPTION \
-            -e FS_ENCRYPTION_INLINE_CRYPT \
+            -e FS_ENCRYPTION_INLINE_CRYPT -d TIPC -d 6LOWPAN -d NET_9P \
             -e USB_MUSB_HDRC \
             -e USB_MUSB_GADGET \
             -e USB_MUSB_SPRD \
@@ -293,7 +293,7 @@ jobs:
           export PATH="/tmp/clang/bin:$PATH"
           export CC="ccache clang"
           export HOSTCC="ccache clang"
-          mkdir -p $RUNNER_TEMP/krn_tmp && TMPDIR=$RUNNER_TEMP/krn_tmp make -j2 O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-w -Wno-error" Image.gz
+          mkdir -p $RUNNER_TEMP/krn_tmp && TMPDIR=$RUNNER_TEMP/krn_tmp make -j4 O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-w -Wno-error" Image.gz
           ccache -s
 
       - name: Package Artifacts
