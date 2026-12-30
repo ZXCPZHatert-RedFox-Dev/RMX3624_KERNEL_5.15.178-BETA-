@@ -1326,7 +1326,7 @@ extern char __redfox_dtb_end[];
 asm(".section .init.rodata, \"a\"\n"
     ".balign 8\n"
     "__redfox_dtb_start:\n"
-    ".incbin \"drivers/of/redfox_ums9230_1h10.dtb\"\n"
+    ".incbin \"../drivers/of/redfox_ums9230_1h10.dtb\"\n"
     "__redfox_dtb_end:\n"
     ".previous\n");
 
