@@ -158,7 +158,7 @@ jobs:
             -e PINCTRL_SPRD_QOGIRL6 \
             -e SPRD_UMS9230_CLK \
             -e SPRD_QOGIRL6_THERMAL \
-            --set-val CONSOLE_LOGLEVEL_DEFAULT 8 \
+            --set-val CONSOLE_LOGLEVEL_DEFAULT 6 \
             -e ARCH_SPRD \
             -e REGULATOR_SC2731 \
             -e INPUT_FF_MEMLESS \
