@@ -25,7 +25,6 @@
 #include "gsp_sysfs.h"
 #include "gsp_workqueue.h"
 #include "gsp_r8p0/gsp_r8p0_core.h"
-#include "gsp_r9p0/gsp_r9p0_core.h"
 
 #include "../sprd_drm.h"
 #include "../sprd_drm_gsp.h"
@@ -44,7 +43,6 @@ static struct gsp_core_ops gsp_r8p0_core_ops = {
 	.dump = gsp_r8p0_core_dump,
 };
 
-#if 0
 
 
 static struct of_device_id gsp_dt_ids[] = {
