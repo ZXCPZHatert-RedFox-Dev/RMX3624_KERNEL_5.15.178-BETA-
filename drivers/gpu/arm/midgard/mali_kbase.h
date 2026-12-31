@@ -402,9 +402,9 @@ static inline void kbase_free_user_buffer(
 *
 *      return the seconds of rigth_now .
 */
-static inline time_t seconds_right_now(void)
+static inline time64_t seconds_right_now(void)
 {
-	time_t rigth_now;
+	time64_t rigth_now;
 
 	struct timespec64 now;
 	ktime_get_real_ts64(&now);
