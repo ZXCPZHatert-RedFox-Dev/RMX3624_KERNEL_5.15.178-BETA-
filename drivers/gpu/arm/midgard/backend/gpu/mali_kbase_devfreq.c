@@ -765,8 +765,8 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	dev_set_drvdata(&kbdev->devfreq->dev, kbdev);
 
 	//set max and min freq
-	kbdev->devfreq->min_freq = kbase_platform_get_min_freq();
-	kbdev->devfreq->max_freq = kbase_platform_get_max_freq();
+	kbdev->devfreq->scaling_min_freq = kbase_platform_get_min_freq();
+	kbdev->devfreq->scaling_max_freq = kbase_platform_get_max_freq();
 
 	err = devfreq_register_opp_notifier(kbdev->dev, kbdev->devfreq);
 	if (err) {
