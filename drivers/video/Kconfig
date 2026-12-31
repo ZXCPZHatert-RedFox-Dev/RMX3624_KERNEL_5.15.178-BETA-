@@ -21,7 +21,6 @@ source "drivers/gpu/drm/Kconfig"
 
 menu "Frame buffer Devices"
 source "drivers/video/fbdev/Kconfig"
-source "drivers/gpu/arm/midgard/Kconfig"
 
 endmenu
 
@@ -49,4 +48,5 @@ if FB || SGI_NEWPORT_CONSOLE
 endif
 
 
+source "drivers/gpu/arm/midgard/Kconfig"
 endmenu

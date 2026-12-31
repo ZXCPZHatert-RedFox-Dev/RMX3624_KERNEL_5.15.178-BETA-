@@ -1,0 +1,64 @@
+ccflags-y += -I$(src) -I$(src)/platform/qogirl6 -I$(src)/ipa -I$(src)/ipa/protected -I$(src)/backend/gpu -I$(src)/jm
+ccflags-y += -DMALI_USE_CSF=0 -DMALI_MOCK_TEST=0 -DMALI_CUSTOMER_RELEASE=1 -DMALI_UNIT_TEST=0 -DMALI_KERNEL_TEST_API=0
+
+obj-y += \
+	mali_kbase_cache_policy.o \
+	mali_kbase_ccswe.o \
+	mali_kbase_config.o \
+	mali_kbase_core_linux.o \
+	mali_kbase_ctx_sched.o \
+	mali_kbase_debug.o \
+	mali_kbase_debug_job_fault.o \
+	mali_kbase_debug_mem_view.o \
+	mali_kbase_disjoint_events.o \
+	mali_kbase_dma_fence.o \
+	mali_kbase_dummy_job_wa.o \
+	mali_kbase_event.o \
+	mali_kbase_fence.o \
+	mali_kbase_fence_ops.o \
+	mali_kbase_gpuprops.o \
+	mali_kbase_gwt.o \
+	mali_kbase_hw.o \
+	mali_kbase_hwcnt.o \
+	mali_kbase_hwcnt_backend_jm.o \
+	mali_kbase_hwcnt_gpu.o \
+	mali_kbase_hwcnt_legacy.o \
+	mali_kbase_hwcnt_types.o \
+	mali_kbase_hwcnt_virtualizer.o \
+	mali_kbase_jd.o \
+	mali_kbase_jd_debugfs.o \
+	mali_kbase_jm.o \
+	mali_kbase_js.o \
+	mali_kbase_js_ctx_attr.o \
+	mali_kbase_kinstr_jm.o \
+	mali_kbase_kinstr_prfcnt.o \
+	mali_kbase_mem.o \
+	mali_kbase_mem_linux.o \
+	mali_kbase_mem_pool.o \
+	mali_kbase_mem_pool_group.o \
+	mali_kbase_native_mgm.o \
+	mali_kbase_pbha.o \
+	mali_kbase_pm.o \
+	mali_kbase_softjobs.o \
+	mali_kbase_strings.o \
+	mali_kbase_sync_android.o \
+	mali_kbase_sync_common.o \
+	mali_kbase_sync_file.o \
+	mali_kbase_trace_gpu_mem.o \
+	mali_kbase_vinstr.o \
+	mali_power_gpu_frequency_trace.o
+
+obj-$(CONFIG_DEBUG_FS) += \
+	mali_kbase_as_fault_debugfs.o \
+	mali_kbase_debugfs_helper.o \
+	mali_kbase_dvfs_debugfs.o \
+	mali_kbase_gpu_memory_debugfs.o \
+	mali_kbase_gpu_stats_debugfs.o \
+	mali_kbase_gpu_utilisation_debugfs.o \
+	mali_kbase_hwcnt_backend_jm_debugfs.o \
+	mali_kbase_mem_pool_debugfs.o \
+	mali_kbase_mem_profile_debugfs.o \
+	mali_kbase_pbha_debugfs.o \
+	mali_kbase_regs_history_debugfs.o
+
+obj-y += arbiter/ backend/gpu/ context/ debug/ device/ gpu/ ipa/ jm/ mmu/ platform/qogirl6/ thirdparty/ tl/
