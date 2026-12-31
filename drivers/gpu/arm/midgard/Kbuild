@@ -61,4 +61,4 @@ obj-$(CONFIG_DEBUG_FS) += \
 	mali_kbase_pbha_debugfs.o \
 	mali_kbase_regs_history_debugfs.o
 
-obj-y += arbiter/ backend/gpu/ context/ debug/ device/ gpu/ ipa/ jm/ mmu/ platform/qogirl6/ thirdparty/ tl/
+obj-y += arbiter/ backend/gpu/ context/ debug/ device/ gpu/ ipa/ mmu/ platform/qogirl6/ thirdparty/ tl/
