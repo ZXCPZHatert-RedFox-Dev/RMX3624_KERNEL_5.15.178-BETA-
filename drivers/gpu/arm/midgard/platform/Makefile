@@ -1,0 +1,1 @@
+obj-$(CONFIG_MALI_MIDGARD) += $(subst ",,$(CONFIG_MALI_PLATFORM_NAME))/
