@@ -21,6 +21,8 @@ source "drivers/gpu/drm/Kconfig"
 
 menu "Frame buffer Devices"
 source "drivers/video/fbdev/Kconfig"
+source "drivers/gpu/arm/midgard/Kconfig"
+
 endmenu
 
 source "drivers/video/backlight/Kconfig"

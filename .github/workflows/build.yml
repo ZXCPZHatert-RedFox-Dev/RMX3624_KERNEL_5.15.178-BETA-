@@ -23,4 +23,5 @@ jobs:
           [ -z "$LATEST" ] && LATEST="clang-r639965"
           echo "Using AOSP Clang: $LATEST"
           echo "version=$LATEST" >> $GITHUB_OUTPUT
+                    ./scripts/config --file out/.config -e CONFIG_MALI_MIDGARD -e CONFIG_MALI_REAL_HW --set-str CONFIG_MALI_PLATFORM_NAME "qogirl6"
           
