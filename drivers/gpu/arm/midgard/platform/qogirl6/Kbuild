@@ -1,3 +1,4 @@
+ccflags-y += -I$(srctree)/drivers/gpu/arm/midgard -I$(srctree)/drivers/gpu/arm/midgard/ipa -I$(srctree)/drivers/gpu/arm/midgard/ipa/protected -I$(srctree)/drivers/gpu/arm/midgard/backend/gpu -I$(srctree)/drivers/gpu/arm/midgard/jm -DMALI_USE_CSF=0 -DMALI_MOCK_TEST=0 -DMALI_CUSTOMER_RELEASE=1 -DMALI_UNIT_TEST=0 -DMALI_KERNEL_TEST_API=0
 #
 # (C) COPYRIGHT 2013 ARM Limited. All rights reserved.
 #
