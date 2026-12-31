@@ -284,7 +284,7 @@ else
         mali_kbase_fence.o
 endif
 
-mali_kbase-y += platform/$(MALI_PLATFORM_DIR)/mali_kbase_config_$(MALI_PLATFORM_DIR).o
+mali_kbase-y += platform/platform/$(MALI_PLATFORM_DIR)/mali_kbase_config_$(MALI_PLATFORM_DIR).o
 
 
 INCLUDE_SUBDIR = \
