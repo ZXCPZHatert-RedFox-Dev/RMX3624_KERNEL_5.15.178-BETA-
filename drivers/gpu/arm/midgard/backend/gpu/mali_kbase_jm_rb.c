@@ -38,7 +38,7 @@
 #include <backend/gpu/mali_kbase_pm_internal.h>
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-#include <string.h>
+#include <linux/string.h>
 extern time64_t time[FAULT_KEYWORD_NUM];
 #endif
 

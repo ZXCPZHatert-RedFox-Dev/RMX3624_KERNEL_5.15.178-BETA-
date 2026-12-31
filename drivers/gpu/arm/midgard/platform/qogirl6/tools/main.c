@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
-#include <string.h>
+#include <linux/string.h>
 
 #define DATA_LIST_MAX_NUM 	32
 #define APP_NAME_MAX_LEN 	64

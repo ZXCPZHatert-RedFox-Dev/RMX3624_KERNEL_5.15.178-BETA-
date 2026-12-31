@@ -105,7 +105,7 @@
 
 #include <mali_kbase_config.h>
 
-#include <string.h>
+#include <linux/string.h>
 
 #include <linux/pm_opp.h>
 #include <linux/pm_runtime.h>
