@@ -45,19 +45,7 @@ static struct gsp_core_ops gsp_r8p0_core_ops = {
 };
 
 #if 0
-static struct gsp_core_ops gsp_r9p0_core_ops = {
-	.parse_dt = gsp_r9p0_core_parse_dt,
-	.alloc = gsp_r9p0_core_alloc,
-	.init = gsp_r9p0_core_init,
-	.copy = gsp_r9p0_core_copy_cfg,
-	.trigger = gsp_r9p0_core_trigger,
-	.release = gsp_r9p0_core_release,
-	.enable = gsp_r9p0_core_enable,
-	.disable = gsp_r9p0_core_disable,
-	.intercept = gsp_r9p0_core_intercept,
-	.reset = gsp_r9p0_core_reset,
-	.dump = gsp_r9p0_core_dump,
-};
+
 
 static struct of_device_id gsp_dt_ids[] = {
 	{.compatible = "sprd,gsp-r8p0-sharkl5pro",
