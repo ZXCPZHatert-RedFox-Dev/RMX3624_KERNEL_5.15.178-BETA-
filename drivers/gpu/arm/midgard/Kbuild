@@ -1,4 +1,4 @@
-ccflags-y += -I$(src) -I$(src)/platform/qogirl6 -I$(src)/ipa -I$(src)/ipa/protected -I$(src)/backend/gpu -I$(src)/jm
+ccflags-y += -I$(src) -I$(src)/platform/qogirl6 -I$(src)/ipa -I$(src)/ipa/protected -I$(src)/backend/gpu -I$(src)/jm -I$(src)/platform -I$(src)/platform/devicetree
 ccflags-y += -DMALI_USE_CSF=0 -DMALI_MOCK_TEST=0 -DMALI_CUSTOMER_RELEASE=1 -DMALI_UNIT_TEST=0 -DMALI_KERNEL_TEST_API=0
 
 obj-y += \
