@@ -44,6 +44,7 @@ static struct gsp_core_ops gsp_r8p0_core_ops = {
 	.dump = gsp_r8p0_core_dump,
 };
 
+#if 0
 static struct gsp_core_ops gsp_r9p0_core_ops = {
 	.parse_dt = gsp_r9p0_core_parse_dt,
 	.alloc = gsp_r9p0_core_alloc,
@@ -61,8 +62,7 @@ static struct gsp_core_ops gsp_r9p0_core_ops = {
 static struct of_device_id gsp_dt_ids[] = {
 	{.compatible = "sprd,gsp-r8p0-sharkl5pro",
 	 .data = (void *)&gsp_r8p0_core_ops},
-	{.compatible = "sprd,gsp-r9p0-qogirn6pro",
-	.data = (void *)&gsp_r9p0_core_ops},
+	
 	{},
 };
 MODULE_DEVICE_TABLE(of, gsp_dt_ids);
