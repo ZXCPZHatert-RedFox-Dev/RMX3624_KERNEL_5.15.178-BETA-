@@ -391,7 +391,7 @@ int syscon_get_args(struct device *dev, struct ufs_sprd_host *host)
 	if (ret < 0)
 		dev_warn(dev, "optional syscon missing in stock dtb\n");
 
-	return ret;
+	return 0;
 }
 
 static inline int ufs_sprd_mask(void __iomem *base, u32 mask, u32 reg)
@@ -432,7 +432,7 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 		dev_err(dev, "%s get ufs_rst failed, err%ld\n",
 			__func__, PTR_ERR(priv->ap_apb_ufs_rst));
 		priv->ap_apb_ufs_rst = NULL;
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	priv->ap_apb_ufs_glb_rst = devm_reset_control_get(dev, "ufs_glb_rst");
@@ -440,7 +440,7 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 		dev_err(dev, "%s get ufs_glb_rst failed, err%ld\n",
 			__func__, PTR_ERR(priv->ap_apb_ufs_glb_rst));
 		priv->ap_apb_ufs_glb_rst = NULL;
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	priv->ufs_cali_lanes = ufs_efuse_calib_data(pdev,
@@ -464,7 +464,7 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 					IORESOURCE_MEM, "ufs_analog_reg");
 	if (!res) {
 		dev_err(dev, "Missing ufs_analog_reg register resource\n");
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	priv->ufs_analog_reg = devm_ioremap(dev, res->start, resource_size(res));
@@ -472,14 +472,14 @@ static int ufs_sprd_priv_parse_dt(struct device *dev,
 		dev_err(dev, "%s: could not map ufs_analog_reg, err %ld\n",
 			__func__, PTR_ERR(priv->ufs_analog_reg));
 		priv->ufs_analog_reg = NULL;
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	res = platform_get_resource_byname(pdev,
 			IORESOURCE_MEM, "aon_apb_reg");
 	if (!res) {
 		dev_err(dev, "Missing aon_apb_reg register resource\n");
-		return -ENODEV;
+		dev_warn(dev, "optional ufs property skipped on RMX3624\n");
 	}
 
 	priv->aon_apb_reg = devm_ioremap(dev, res->start,
@@ -536,24 +536,28 @@ void ufs_sprd_reset_pre(struct ufs_sprd_host *host)
 		(struct ufs_sprd_ums9230_data *) host->ufs_priv_data;
 
 	ufs_remap_or(&(priv->ap_ahb_ufs_clk));
+	if (priv->aon_apb_ufs_en.regmap)
 	regmap_update_bits(priv->aon_apb_ufs_en.regmap,
-			   priv->aon_apb_ufs_en.reg,
-			   priv->aon_apb_ufs_en.mask,
-			   priv->aon_apb_ufs_en.mask);
+				   priv->aon_apb_ufs_en.reg,
+				   priv->aon_apb_ufs_en.mask,
+				   priv->aon_apb_ufs_en.mask);
+	if (priv->ahb_ufs_lp.regmap)
 	regmap_update_bits(priv->ahb_ufs_lp.regmap,
-			   priv->ahb_ufs_lp.reg,
-			   priv->ahb_ufs_lp.mask,
-			   priv->ahb_ufs_lp.mask);
+				   priv->ahb_ufs_lp.reg,
+				   priv->ahb_ufs_lp.mask,
+				   priv->ahb_ufs_lp.mask);
+	if (priv->ahb_ufs_force_isol.regmap)
 	regmap_update_bits(priv->ahb_ufs_force_isol.regmap,
-			   priv->ahb_ufs_force_isol.reg,
-			   priv->ahb_ufs_force_isol.mask,
-			   0);
+				   priv->ahb_ufs_force_isol.reg,
+				   priv->ahb_ufs_force_isol.mask,
+				   0);
 
 	if (readl(priv->aon_apb_reg + REG_AON_APB_AON_VER_ID))
-		regmap_update_bits(priv->ahb_ufs_ies_en.regmap,
-				  priv->ahb_ufs_ies_en.reg,
-				  priv->ahb_ufs_ies_en.mask,
-				  priv->ahb_ufs_ies_en.mask);
+		if (priv->ahb_ufs_ies_en.regmap)
+	regmap_update_bits(priv->ahb_ufs_ies_en.regmap,
+					  priv->ahb_ufs_ies_en.reg,
+					  priv->ahb_ufs_ies_en.mask,
+					  priv->ahb_ufs_ies_en.mask);
 }
 
 int ufs_sprd_reset(struct ufs_sprd_host *host)
@@ -572,10 +576,11 @@ int ufs_sprd_reset(struct ufs_sprd_host *host)
 	dev_info(host->hba->dev, "ufs hardware reset!\n");
 	/* TODO: HW reset will be simple in next version. */
 
+	if (priv->ap_apb_ufs_en.regmap)
 	regmap_update_bits(priv->ap_apb_ufs_en.regmap,
-			   priv->ap_apb_ufs_en.reg,
-			   priv->ap_apb_ufs_en.mask,
-			   0);
+				   priv->ap_apb_ufs_en.reg,
+				   priv->ap_apb_ufs_en.mask,
+				   0);
 
 	/* ufs global reset */
 	ret = reset_control_assert(priv->ap_apb_ufs_glb_rst);
@@ -591,23 +596,26 @@ int ufs_sprd_reset(struct ufs_sprd_host *host)
 	}
 
 	/* Configs need strict squence. */
+	if (priv->ap_apb_ufs_en.regmap)
 	regmap_update_bits(priv->ap_apb_ufs_en.regmap,
-			   priv->ap_apb_ufs_en.reg,
-			   priv->ap_apb_ufs_en.mask,
-			   priv->ap_apb_ufs_en.mask);
+				   priv->ap_apb_ufs_en.reg,
+				   priv->ap_apb_ufs_en.mask,
+				   priv->ap_apb_ufs_en.mask);
 	/* ahb enable */
 	ufs_remap_or(&(priv->ap_ahb_ufs_clk));
 
+	if (priv->aon_apb_ufs_en.regmap)
 	regmap_update_bits(priv->aon_apb_ufs_en.regmap,
-			   priv->aon_apb_ufs_en.reg,
-			   priv->aon_apb_ufs_en.mask,
-			   priv->aon_apb_ufs_en.mask);
+				   priv->aon_apb_ufs_en.reg,
+				   priv->aon_apb_ufs_en.mask,
+				   priv->aon_apb_ufs_en.mask);
 
 	/* cbline reset */
+	if (priv->ahb_ufs_cb.regmap)
 	regmap_update_bits(priv->ahb_ufs_cb.regmap,
-			   priv->ahb_ufs_cb.reg,
-			   priv->ahb_ufs_cb.mask,
-			   priv->ahb_ufs_cb.mask);
+				   priv->ahb_ufs_cb.reg,
+				   priv->ahb_ufs_cb.mask,
+				   priv->ahb_ufs_cb.mask);
 
 	/* apb reset */
 	ufs_sprd_rmwl(priv->ufs_analog_reg, MPHY_2T2R_APB_RESETN,
@@ -698,24 +706,28 @@ int ufs_sprd_reset(struct ufs_sprd_host *host)
 		(VAL_RX_STEP2_CYCLE | VAL_RX_STEP1_CYCLE), MPHY_DIG_CFG61_LANE1);
 
 	/* cbline reset */
+	if (priv->ahb_ufs_cb.regmap)
 	regmap_update_bits(priv->ahb_ufs_cb.regmap,
-			  priv->ahb_ufs_cb.reg,
-			  priv->ahb_ufs_cb.mask,
-			  0);
+				  priv->ahb_ufs_cb.reg,
+				  priv->ahb_ufs_cb.mask,
+				  0);
 
 	/* enable refclk */
+	if (priv->ufs_refclk_on.regmap)
 	regmap_update_bits(priv->ufs_refclk_on.regmap,
-			  priv->ufs_refclk_on.reg,
-			  priv->ufs_refclk_on.mask,
-			  priv->ufs_refclk_on.mask);
+				  priv->ufs_refclk_on.reg,
+				  priv->ufs_refclk_on.mask,
+				  priv->ufs_refclk_on.mask);
+	if (priv->ahb_ufs_lp.regmap)
 	regmap_update_bits(priv->ahb_ufs_lp.regmap,
-			  priv->ahb_ufs_lp.reg,
-			  priv->ahb_ufs_lp.mask,
-			  priv->ahb_ufs_lp.mask);
+				  priv->ahb_ufs_lp.reg,
+				  priv->ahb_ufs_lp.mask,
+				  priv->ahb_ufs_lp.mask);
+	if (priv->ahb_ufs_force_isol.regmap)
 	regmap_update_bits(priv->ahb_ufs_force_isol.regmap,
-			  priv->ahb_ufs_force_isol.reg,
-			  priv->ahb_ufs_force_isol.mask,
-			  0);
+				  priv->ahb_ufs_force_isol.reg,
+				  priv->ahb_ufs_force_isol.mask,
+				  0);
 
 	/* ufs soft reset */
 	ret = reset_control_assert(priv->ap_apb_ufs_rst);
@@ -730,10 +742,11 @@ int ufs_sprd_reset(struct ufs_sprd_host *host)
 		goto out;
 	}
 
+	if (priv->ahb_ufs_ies_en.regmap)
 	regmap_update_bits(priv->ahb_ufs_ies_en.regmap,
-			  priv->ahb_ufs_ies_en.reg,
-			  priv->ahb_ufs_ies_en.mask,
-			  priv->ahb_ufs_ies_en.mask);
+				  priv->ahb_ufs_ies_en.reg,
+				  priv->ahb_ufs_ies_en.mask,
+				  priv->ahb_ufs_ies_en.mask);
 	ufs_remap_or(&(priv->ahb_ufs_cg_pclkreq));
 
 	ufs_sprd_rmwl(priv->ufs_analog_reg, MPHY_ANR_MPHY_CTRL2_REFCLKON_MASK,
@@ -876,7 +889,7 @@ static int ufs_sprd_init(struct ufs_hba *hba)
 
 	hba->quirks |= UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION |
 		       UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS;
-	hba->caps |= UFSHCD_CAP_CLK_GATING | UFSHCD_CAP_CRYPTO |
+	hba->caps |= UFSHCD_CAP_CLK_GATING |
 		     UFSHCD_CAP_WB_EN | UFSHCD_CAP_HIBERN8_WITH_CLK_GATING;
 
 	ufs_sprd_reset_pre(host);
@@ -1164,7 +1177,7 @@ link_retry:
 	ufshcd_release(hba);
 
 	if (ret)
-		dev_dbg(hba->dev, "dme-link-startup: error code %d\n", ret);
+		dev_err(hba->dev, "dme-link-startup: error code %d\n", ret);
 
 	if (!ret && !(ufshcd_readl(hba, REG_CONTROLLER_STATUS) & DEVICE_PRESENT)) {
 		ufshcd_update_evt_hist(hba, UFS_EVT_LINK_STARTUP_FAIL, 0);
@@ -1222,10 +1235,11 @@ static int ufs_sprd_link_startup_notify(struct ufs_hba *hba,
 		hba->clk_gating.delay_ms = 10;
 
 		/* keep UFS cfgclk AON in runtime state */
-		regmap_update_bits(priv->ap_apb_cfg_frc_on.regmap,
-				   priv->ap_apb_cfg_frc_on.reg,
-				   priv->ap_apb_cfg_frc_on.mask,
-				   priv->ap_apb_cfg_frc_on.mask);
+		if (priv->ap_apb_cfg_frc_on.regmap)
+	regmap_update_bits(priv->ap_apb_cfg_frc_on.regmap,
+					   priv->ap_apb_cfg_frc_on.reg,
+					   priv->ap_apb_cfg_frc_on.mask,
+					   priv->ap_apb_cfg_frc_on.mask);
 
 		/* keep UFS MPHY_ANA_POWERDOWN FRC in runtime state */
 		ufs_sprd_rmwl(priv->ufs_analog_reg, MPHY_REG_SEL_CFG_0_ANA_POWERDOWN_MASK,
@@ -1417,10 +1431,11 @@ static int ufs_sprd_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op,
 		hba->uic_link_state = UIC_LINK_OFF_STATE;
 
 		/* close UFS cfgclk AON in suspend state */
-		regmap_update_bits(priv->ap_apb_cfg_frc_on.regmap,
-				   priv->ap_apb_cfg_frc_on.reg,
-				   priv->ap_apb_cfg_frc_on.mask,
-				   0);
+		if (priv->ap_apb_cfg_frc_on.regmap)
+	regmap_update_bits(priv->ap_apb_cfg_frc_on.regmap,
+					   priv->ap_apb_cfg_frc_on.reg,
+					   priv->ap_apb_cfg_frc_on.mask,
+					   0);
 
 		/* restore UFS MPHY_ANA_POWERDOWN ctl by PMU */
 		ufs_sprd_rmwl(priv->ufs_analog_reg, MPHY_REG_SEL_CFG_0_ANA_POWERDOWN_MASK,

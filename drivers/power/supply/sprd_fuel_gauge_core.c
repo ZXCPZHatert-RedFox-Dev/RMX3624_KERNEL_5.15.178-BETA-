@@ -5787,6 +5787,7 @@ static int sprd_fgu_sr_get_ocv(struct sprd_fgu_data *data)
 	return 0;
 }
 
+
 static void sprd_fgu_sr_calib_resume_check(struct sprd_fgu_data *data)
 {
 	struct sprd_fgu_info *fgu_info = data->fgu_info;
@@ -6013,21 +6014,5 @@ static struct platform_driver sprd_fgu_driver = {
 };
 
 //module_platform_driver(sprd_fgu_driver);
-static int __init sprd_fgu_driver_init(void)
-{
-
-
-    pr_err("%s:num =%d\n",__func__, __LINE__);
-
-	return platform_driver_register(&sprd_fgu_driver);
-}
-
-static void __exit sprd_fgu_driver_exit(void)
-{
-	platform_driver_unregister(&sprd_fgu_driver);
-}
-subsys_initcall(sprd_fgu_driver_init);
-module_exit(sprd_fgu_driver_exit);
-
-MODULE_DESCRIPTION("Spreadtrum PMICs Fual Gauge Unit Driver");
+//module_platform_driver(sprd_fgu_driver);
 MODULE_LICENSE("GPL v2");

@@ -2366,6 +2366,7 @@ static const struct of_device_id sprd_ums9230_clk_ids[] = {
 	  .data = &ums9230_g3_pll_desc },
 	{ .compatible = "sprd,ums9230-gc-pll",		/* 0x645a0000 */
 	  .data = &ums9230_gc_pll_desc },
+	{ .compatible = "sprd,ums9230-apapb-gate", .data = &ums9230_apapb_gate_desc },
 	{ .compatible = "sprd,qogirl6-apapb-gate",	/* 0x20000000 */
 	  .data = &ums9230_apapb_gate_desc },
 	{ .compatible = "sprd,ums9230-ap-clk",		/* 0x20010000 */

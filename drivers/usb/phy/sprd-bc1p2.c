@@ -428,6 +428,9 @@ EXPORT_SYMBOL_GPL(sprd_usb_changed);
 
 int usb_add_bc1p2_init(struct sprd_bc1p2_priv *bc1p2_info, struct usb_phy *x)
 {
+	if (IS_ERR_OR_NULL(bc1p2) || IS_ERR_OR_NULL(x))
+		return 0;
+
 	struct sched_param param = { .sched_priority = 1 };
 	int ret = 0;
 

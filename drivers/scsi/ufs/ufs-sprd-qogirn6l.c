@@ -1237,6 +1237,9 @@ static void ufs_sprd_update_evt_hist(struct ufs_hba *hba,
 static int ufs_sprd_program_key(struct ufs_hba *hba,
 			      const union ufs_crypto_cfg_entry *cfg, int slot)
 {
+#ifndef CONFIG_SCSI_UFS_CRYPTO
+	return 0;
+#else
 	int i;
 	u32 slot_offset = hba->crypto_cfg_register + slot * sizeof(*cfg);
 	int err = 0;
@@ -1258,6 +1261,7 @@ static int ufs_sprd_program_key(struct ufs_hba *hba,
 		      slot_offset + 16 * sizeof(cfg->reg_val[0]));
 out:
 	return err;
+#endif
 }
 
 static int ufs_sprd_apply_dev_quirks(struct ufs_hba *hba)

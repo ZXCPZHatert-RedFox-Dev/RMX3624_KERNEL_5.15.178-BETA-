@@ -369,7 +369,7 @@ void prepare_command_send_in_ffu_state(struct ufs_hba *hba,
 		/* wait for ufs all complete timeout time 1s */
 		ffu_wait_for_all_cmd_complete(hba, 1000);
 	} else {
-		dev_dbg(hba->dev, "%s: ffu in progress\n", __func__);
+		dev_err(hba->dev, "%s: ffu in progress\n", __func__);
 		*err = SCSI_MLQUEUE_HOST_BUSY;
 	}
 }
@@ -419,7 +419,7 @@ int ufshcd_sprd_ioctl(struct scsi_device *dev, unsigned int cmd, void __user *bu
 		break;
 	default:
 		err = -ENOIOCTLCMD;
-		dev_dbg(hba->dev, "%s: Unsupported ioctl cmd %d\n", __func__, cmd);
+		dev_err(hba->dev, "%s: Unsupported ioctl cmd %d\n", __func__, cmd);
 		break;
 	}
 

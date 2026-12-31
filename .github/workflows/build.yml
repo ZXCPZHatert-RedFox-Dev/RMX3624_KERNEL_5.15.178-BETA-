@@ -4,53 +4,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Install Dependencies
-        run: sudo apt-get update && sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 device-tree-compiler rsync
+      - name: Free Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+          sudo docker image prune --all --force || true
+
+      - name: Checkout Kernel Source
+        uses: actions/checkout@v4
+
+      - name: Install Build Dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 device-tree-compiler rsync
+
       - name: Resolve Latest AOSP Clang
         id: clang
         run: |
-          LATEST=$(curl -sL "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/heads/main-kernel?format=TEXT" | base64 -d | grep -oE "clang-r[0-9]+" | sort -Vu | tail -n 1)
-          LATEST=${LATEST:-clang-r639965}
+          LATEST=$(curl -s "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+refs/heads/main?format=TEXT" | base64 -d | grep -oE "clang-r[0-9]+" | sort -V | tail -n 1)
+          [ -z "$LATEST" ] && LATEST="clang-r639965"
+          echo "Using AOSP Clang: $LATEST"
           echo "version=$LATEST" >> $GITHUB_OUTPUT
-          echo "Resolved AOSP Clang: $LATEST"
-      - name: Restore AOSP Clang & ccache
-        id: cache-all
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            ~/clang
-            ~/.ccache
-          key: aosp-${{ steps.clang.outputs.version }}-5.15.178-${{ github.run_id }}
-          restore-keys: |
-            aosp-${{ steps.clang.outputs.version }}-5.15.178-
-      - name: Download Latest AOSP Clang
-        run: |
-          if [ ! -f ~/clang/bin/clang ]; then
-            mkdir -p ~/clang
-            curl --retry 5 --retry-delay 5 --retry-all-errors -fL "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel/${{ steps.clang.outputs.version }}.tar.gz" -o /tmp/clang.tar.gz
-            tar -xzf /tmp/clang.tar.gz -C ~/clang
-            rm -f /tmp/clang.tar.gz
-          fi
-          ~/clang/bin/clang --version
-      - name: Save AOSP Clang Cache (Always)
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            ~/clang
-            ~/.ccache
-          key: aosp-${{ steps.clang.outputs.version }}-5.15.178-${{ github.run_id }}
-      - name: Configure 5.15.178 (gki_defconfig + sprd_gki.fragment)
-        run: |
-          export PATH="$HOME/clang/bin:$PATH"
-          mkdir -p out
-          cp arch/arm64/configs/gki_defconfig out/.config || true
-          ARCH=arm64 ./scripts/kconfig/merge_config.sh -m -r -O out out/.config arch/arm64/configs/sprd_gki.fragment
-          # Force SELinux Permissive mode for Android 17 GSI / LineageOS 24 compatibility
-          sed -i "s/enforcing_set(state, value);/enforcing_set(state, 0);/g" security/selinux/selinuxfs.c
-          sed -i "s/enforcing_set(state, 1);/enforcing_set(state, 0);/g" security/selinux/hooks.c
-          sed -i "s/return state->enforcing;/return false;/g" security/selinux/include/security.h security/selinux/hooks.c
 
           ./scripts/config --file out/.config -d DEBUG_INFO_BTF -d HYBRIDSWAP_ZRAM -d HYBRIDSWAP -d HYBRIDSWAP_SWAPD -d HYBRIDSWAP_CORE -d WERROR -d DRM_WERROR -e TCP_CONG_BBR -e DEFAULT_BBR -d LTO_CLANG_FULL -e LTO_CLANG_THIN -e SCSI_UFSHCD -e SCSI_UFSHCD_PLATFORM -e SCSI_UFS_SPRD -e RPMB -e SPRD_SIP_SVC -e SPRD_SOC_ID -e TYPEC -e CONFIG_SPRD_TCPM -e CONFIG_USB_SC27XX_TYPEC -e SCSI_UFS_CRYPTO -e ARCH_SPRD -e PINCTRL_SPRD -e ARCH_SPRD -e PINCTRL_SPRD_QOGIRL6 -e SPRD_HWSPINLOCK_QOGIRL6 -e SPRD_QOGIRL6_POWER_DEBUG -e REGMAP_SPRD_QOGIRL6 -e SPRD_DJTAG_QOGIRL6 -e SPRD_VSP_PW_DOMAIN -e HQ_HARDWARE_INFO -e PSTORE -e PSTORE_RAM -e PSTORE_CONSOLE -e SPRD_COMMON_CLK -e SPRD_UMS9230_CLK -e HWSPINLOCK_SPRD -e SERIAL_SPRD -e SERIAL_SPRD_CONSOLE -d RANDOMIZE_BASE -e SPRD_SYSDUMP -e SPRD_SYSDUMP_MAGIC -e SYSFB -e SYSFB_SIMPLEFB -e FB -e FB_SIMPLE -e FRAMEBUFFER_CONSOLE -e FRAMEBUFFER_CONSOLE_DETECT_PRIMARY -e FONT_8x16 -e USB_GADGET -e USB_MUSB_HDRC -e USB_MUSB_SPRD -e USB_SPRD_DMA -d USB_DWC3_SPRD -d USB_DWC3_SPRD_CORE -e UNISOC_SIPA_USB -e USB_PHY -e SPRD_USB_PHY -e SPRD_COMMONPHY -e SPRD_QOGIRL6_USB2_PHY -e SPRD_USBM -e SPRD_USBPINMUX -e EXTCON_USB_GPIO -e USB_SC27XX_TYPEC -e USB_G_SERIAL -e USB_SERIAL_CONSOLE -e VT -e LOGO -e KSU
           ./scripts/config --file out/.config -e CONFIG_SCSI_UFSHCD -e CONFIG_SCSI_UFSHCD_PLATFORM -e CONFIG_SCSI_UFS_SPRD -e CONFIG_RPMB -e CONFIG_SPRD_SIP_SVC -e CONFIG_SPRD_SOC_ID -e CONFIG_TYPEC -e CONFIG_SPRD_TCPM -e CONFIG_USB_SC27XX_TYPEC -e CONFIG_RPMB -e CONFIG_SPRD_SIP_SVC -e CONFIG_SPRD_SOC_ID -e CONFIG_SPRD_TCPM -e CONFIG_TYPEC_SPRD -e CONFIG_SCSI_UFS_SPRD -e CONFIG_RPMB -e CONFIG_SPRD_SIP_SVC -e CONFIG_SPRD_SOC_ID -e CONFIG_TYPEC -e CONFIG_SPRD_TCPM -e CONFIG_USB_SC27XX_TYPEC -e CONFIG_RPMB -e CONFIG_SPRD_SIP_SVC -e CONFIG_SPRD_SOC_ID -e CONFIG_SPRD_TCPM -e CONFIG_TYPEC_SPRD_QOGIRL6 -e CONFIG_SPRD_PMIC_SYSCON -e CONFIG_MFD_SC27XX_PMIC -e CONFIG_REGULATOR_SC2730 -e CONFIG_SPI_SPRD -e CONFIG_SPI_SPRD_ADI -e CONFIG_I2C_SPRD -e CONFIG_PINCTRL_SPRD -e CONFIG_PINCTRL_SPRD_QOGIRL6 -e CONFIG_GPIO_SPRD -e CONFIG_GPIO_EIC_SPRD -e CONFIG_GPIO_PMIC_EIC_SPRD -e CONFIG_NVMEM_SPRD_EFUSE -e CONFIG_NVMEM_SC27XX_EFUSE -e CONFIG_SPRD_DMA -m CONFIG_MMC_SDHCI_SPRD -e CONFIG_USB_SPRD_DWC3 -e CONFIG_RTC_DRV_SPRD -e CONFIG_SPRD_WATCHDOG -e CONFIG_UNISOC_SIPC -e CONFIG_UNISOC_MAILBOX
@@ -59,30 +31,278 @@ jobs:
           grep -E 'CONFIG_SCSI_UFS_SPRD|CONFIG_MFD_SC27XX_PMIC|CONFIG_REGULATOR_SC2730|CONFIG_NVMEM_SPRD_EFUSE' out/.config || true
       - name: Setup 15GB Swap
         run: |
-          sudo swapoff -a || true
-          sudo fallocate -l 15G /mnt/swapfile
+          git clone --depth 1 --filter=blob:none --no-checkout "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86" /tmp/clang-repo
+          cd /tmp/clang-repo
+          LATEST_DIR=$(git ls-tree --name-only -d HEAD | grep -E "^clang-r[0-9]+" | sort -V | tail -n 1)
+          echo "Real latest AOSP Clang dir: $LATEST_DIR"
+          git sparse-checkout set "$LATEST_DIR"
+          git checkout HEAD
+          mkdir -p /tmp/clang
+          mv "/tmp/clang-repo/$LATEST_DIR"/* /tmp/clang/
+          cd /tmp/clang
+          rm -rf /tmp/clang-repo
+          /tmp/clang/bin/clang --version
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: ccache-rmx3624-5.15.178-${{ github.sha }}
+          restore-keys: |
+            ccache-rmx3624-5.15.178-
+
+      - name: Setup ccache
+        run: |
+          export PATH="/tmp/clang/bin:$PATH"
+          ccache -M 5G
+          ccache -z
+
+      - name: Configure GKI & Unisoc UMS9230
+        run: |
+          export PATH="/tmp/clang/bin:$PATH"
+          mkdir -p out
+          ARCH=arm64 LLVM=1 LLVM_IAS=1 ./scripts/kconfig/merge_config.sh -m -O out arch/arm64/configs/gki_defconfig arch/arm64/configs/sprd_gki.fragment
+          ./scripts/config --file out/.config \
+          -e PINCTRL_SPRD -e PINCTRL_SPRD_QOGIRL6 -e MFD_SC27XX_PMIC -e REGULATOR_SC2730 -e NEW_LEDS -e LEDS_CLASS -e LEDS_SC27XX_BLTC -e DRM -e TYPEC -e SPRD_DISP_PM_DOMAIN_SHARKL3 -e DVFS_APSYS_SPRD -e DRM_SPRD_GSP_DVFS -e TYPEC_TCPM -e SC27XX_PD -e UNISOC_PLATFORM -e UNISOC_DISP -e DRM_SPRD_DPU0 -e DRM_SPRD_DSI -e DRM_SPRD_GSP -e UNISOC_TRUSTY_VIRTIO_IPC -e PHY_SPRD_USB -e SPRD_USBPINMUX -e SPRD_USBPINMUX_QOGIRL6_CTRL -d DRM_SPRD_DUMMY \
+            -d LOCALVERSION_AUTO \
+            --set-str LOCALVERSION "-RedFox" \
+            -d ARCH_QCOM \
+            -d ARCH_HISI \
+            -d ARCH_SUNXI \
+            -d ARCH_MEDIATEK \
+            -d ARCH_EXYNOS \
+            -d ARCH_ROCKCHIP \
+            -d ARCH_MESON \
+            -d ARCH_TEGRA \
+            -d ARCH_BCM \
+            -d ARCH_RENESAS \
+            -d ARCH_VEXPRESS \
+            -d ARCH_ZYNQMP \
+            -d ARCH_MXC \
+            -d ARCH_K3 \
+            -d ARCH_BERLIN \
+            -d ARCH_BRCMSTB \
+            -d ARCH_LAYERSCAPE \
+            -d ARCH_MVEBU \
+            -d ARCH_SEATTLE \
+            -d ARCH_STRATIX10 \
+            -d ARCH_SYNQUACER \
+            -d ARCH_THUNDER \
+            -d ARCH_UNIPHIER \
+            -d ARCH_XGENE \
+            -d SERIAL_SAMSUNG \
+            -d NET_VENDOR_BROADCOM \
+            -d NET_VENDOR_GOOGLE \
+            -d NET_VENDOR_HISILICON \
+            -d NET_VENDOR_MARVELL \
+            -d NET_VENDOR_NVIDIA \
+            -d NET_VENDOR_RENESAS \
+            -d NET_VENDOR_SAMSUNG \
+            -d NET_VENDOR_XILINX \
+            -d PCI \
+            -d VIRTUALIZATION \
+            -d NET_ETHERNET \
+            -d CAN \
+            -d INPUT_JOYSTICK \
+            -d WLAN_VENDOR_MICROCHIP \
+            -d HID_APPLE \
+            -d HID_NINTENDO \
+            -d HID_PLAYSTATION \
+            -d HID_STEAM \
+            -d HID_WIIMOTE \
+            -d HID_WACOM \
+            -d HID_LOGITECH \
+            -d HID_MICROSOFT \
+            -d HID_SONY \
+            -d EDAC \
+            -d CRYPTO_DEV_ALLWINNER \
+            -d LTO_CLANG_THIN \
+            -d LTO_CLANG_FULL \
+            -d LTO \
+            -e LTO_NONE \
+            -d DEBUG_INFO_BTF \
+            -d DEBUG_INFO_BTF_MODULES \
+            -e HQ_HARDWARE_INFO \
+            -d LOCALVERSION_AUTO \
+            --set-str LOCALVERSION "-RedFox" \
+            -d PINCTRL_SPRD_SHARKL3 \
+            -d PINCTRL_SPRD_SHARKL5 \
+            -d PINCTRL_SPRD_SHARKL5PRO \
+            -d PINCTRL_SPRD_PIKE2 \
+            -d PINCTRL_SPRD_WHALE2 \
+            -d PINCTRL_SPRD_UMS512 \
+            -d PINCTRL_SPRD_UMS9620 \
+            -d PINCTRL_SPRD_SC9860 \
+            -d LOCALVERSION_AUTO \
+            --set-str LOCALVERSION "-RedFox" \
+            -d PINCTRL_SPRD_SHARKL3 \
+            -d PINCTRL_SPRD_SHARKL5 \
+            -d PINCTRL_SPRD_SHARKL5PRO \
+            -d PINCTRL_SPRD_PIKE2 \
+            -d PINCTRL_SPRD_WHALE2 \
+            -d PINCTRL_SPRD_UMS512 \
+            -d PINCTRL_SPRD_UMS9620 \
+            -d PINCTRL_SPRD_SC9860 \
+            -d SPRD_SC9860_CLK \
+            -d SPRD_SC9863A_CLK \
+            -d SPRD_SHARKL3_CLK \
+            -d SPRD_SHARKL5_CLK \
+            -d SPRD_SHARKL5PRO_CLK \
+            -d SPRD_ORCA_CLK \
+            -d SPRD_UMS512_CLK \
+            -d SPRD_SHARKL5_THERMAL \
+            -d SPRD_SHARKL5PRO_THERMAL \
+            -d SPRD_UMS512_THERMAL \
+            -e PINCTRL_SPRD_QOGIRL6 \
+            -e SPRD_UMS9230_CLK \
+            -e SPRD_QOGIRL6_THERMAL \
+            --set-val CONSOLE_LOGLEVEL_DEFAULT 7 --set-val LOG_BUF_SHIFT 19 --set-val PSTORE_CONSOLE_SIZE 0x40000 --set-val PSTORE_PMSG_SIZE 0x20000 -e PRINTK_TIME -d IEEE802154 -d MAC802154 -d XDP_SOCKETS -d VSOCKETS \
+            -e ARCH_SPRD \
+            -e REGULATOR_SC2731 \
+            -e INPUT_FF_MEMLESS \
+            -e INPUT_SC27XX_VIBRA \
+            -e SCSI_UFSHCD_DWC \
+            -e SCSI_UFS_DWC_TC_PLATFORM \
+            -e PHY_SPRD_USB \
+            -e PHY_SPRD_USB3 \
+            -e SPRD_USB_PHY \
+            -e USB_MUSB_HDRC \
+            -e USB_MUSB_GADGET \
+            -e USB_MUSB_SPRD \
+            -e SPRD_SYSTIMER \
+            -e SPRD_TIMER \
+            -e SPRD_MAILBOX \
+            -e SPRD_MBOX_R2P0 \
+            -e SPRD_SIPC \
+            -e SPRD_SIPC_SPIPE \
+            -e SPRD_SIPC_SBUF \
+            -e SPRD_SIPC_SMSG \
+            -e REGULATOR_SC27XX \
+            -e REGULATOR_SC2730 \
+            -e NVMEM_SPRD_EFUSE \
+            -e SC27XX_EFUSE \
+            -e SPRD_PMIC_GLB \
+            -e SPRD_REBOOT_CMD \
+            -e SPRD_EMERGENCY_RESTART \
+            -e SCSI_UFSHCD_DWC \
+            -e SCSI_UFS_DWC_TC_PLATFORM \
+            -e PHY_SPRD_USB \
+            -e PHY_SPRD_USB3 \
+            -e SPRD_USB_PHY \
+            -e USB_MUSB_HDRC \
+            -e USB_MUSB_GADGET \
+            -e USB_MUSB_SPRD \
+            -e SPRD_SYSTIMER \
+            -e SPRD_TIMER \
+            -e SPRD_MAILBOX \
+            -e SPRD_MBOX_R2P0 \
+            -e SPRD_SIPC \
+            -e SPRD_SIPC_SPIPE \
+            -e SPRD_SIPC_SBUF \
+            -e SPRD_SIPC_SMSG \
+            -e REGULATOR_SC27XX \
+            -e REGULATOR_SC2730 \
+            -e NVMEM_SPRD_EFUSE \
+            -e SC27XX_EFUSE \
+            -e SPRD_PMIC_GLB \
+            -e SPRD_REBOOT_CMD \
+            -e SPRD_EMERGENCY_RESTART \
+            -e GENERIC_PHY \
+            -e PHY_SPRD_UFS \
+            -e USB_CONFIGFS \
+            -e USB_CONFIGFS_F_FFS \
+            -e USB_F_FS \
+            -e USB_GADGET \
+            -e GENERIC_PHY \
+            -e PHY_SPRD_UFS \
+            -e USB_CONFIGFS \
+            -e USB_CONFIGFS_F_FFS \
+            -e USB_F_FS \
+            -e USB_GADGET \
+            -e COMMON_CLK_SPRD \
+            -e SPI \
+            -e SPI_MASTER \
+            -e REGMAP_SPI \
+            -e HWSPINLOCK \
+            -e HWSPINLOCK_SPRD \
+            -e SCSI \
+            -e BLK_DEV_SD \
+            -e SCSI_UFSHCD \
+            -e SCSI_UFSHCD_PLATFORM \
+            -e PHY_SPRD_UFS \
+            -e COMMON_CLK_SPRD \
+            -e SPRD_COMMON_CLK \
+            -e SPRD_UMS9230_CLK \
+            -e PINCTRL_SPRD \
+            -e PINCTRL_SPRD_QOGIRL6 \
+            -d PINCTRL_SPRD_SHARKL5 \
+            -d PINCTRL_SPRD_SC9860 \
+            -d PINCTRL_SPRD_SC9863A \
+            -d PINCTRL_SPRD_SHARKL3 \
+            -d PINCTRL_SPRD_SHARKL5PRO \
+            -d PINCTRL_SPRD_QOGIRN6PRO \
+            -d PINCTRL_SPRD_QOGIRN6LITE \
+            -e SPI_SPRD_ADI \
+            -e MFD_SC27XX_PMIC \
+            -e REGULATOR_SC2730 \
+            -e SCSI_UFS_SPRD \
+            -e EROFS_FS \
+            -e EROFS_FS_ZIP \
+            -e F2FS_FS \
+            -e F2FS_FS_SECURITY \
+            -e F2FS_FS_ENCRYPTION \
+            -e FS_ENCRYPTION_INLINE_CRYPT -d TIPC -d 6LOWPAN -d NET_9P \
+            -e USB_MUSB_HDRC \
+            -e USB_MUSB_GADGET \
+            -e USB_MUSB_SPRD \
+            -e SPRD_USBPINMUX_QOGIRL6 \
+            -e PHY_SPRD_USB \
+            -e KSU \
+            -e KPROBES \
+            -e HAVE_KPROBES \
+            -e KPROBE_EVENTS \
+            -e OVERLAY_FS \
+            -d DRM \
+            -d SOUND \
+            -d BT \
+            -d MEDIA_SUPPORT \
+            -d NFC \
+            -d USB_DWC3_SPRD \
+            -d USB_DWC3 \
+            -d USB_DWC3_GADGET \
+            -d USB_DWC3_HOST \
+            -d USB_DWC3_DUAL_ROLE \
+            -d TYPEC_SPRD \
+            -d TYPEC \
+            -d TYPEC_SPRD \
+            -d TYPEC
+          printf "CONFIG_USB=y\nCONFIG_DRM=y\nCONFIG_UNISOC_DISP=y\nCONFIG_DRM_SPRD_DPU0=y\nCONFIG_DRM_SPRD_DSI=y\nCONFIG_DRM_SPRD_GSP=y\nCONFIG_TYPEC=y\nCONFIG_TYPEC_TCPM=y\nCONFIG_SC27XX_PD=y\n" >> out/.config
+          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
+          grep -E "CONFIG_(LOCALVERSION|ARCH_SPRD|COMMON_CLK_SPRD|SPRD_COMMON_CLK|SPRD_UMS9230_CLK|PINCTRL_SPRD|SPI_SPRD_ADI|MFD_SC27XX_PMIC|REGULATOR_SC2730|SCSI_UFS_SPRD|EROFS_FS_ZIP|USB_MUSB_SPRD)" out/.config
+
+      - name: Setup 5GB Swap
+        run: |
+          sudo fallocate -l 5G /mnt/swapfile
           sudo chmod 600 /mnt/swapfile
           sudo mkswap /mnt/swapfile
           sudo swapon /mnt/swapfile
-          free -h
 
-      - name: Build Image.gz, DTBs & Modules
+      - name: Build Image.gz
         run: |
-          export PATH="/usr/lib/ccache:$HOME/clang/bin:$PATH"
-          export CCACHE_DIR="$HOME/.ccache"
-          scripts/config --file out/.config -d LTO_CLANG_THIN -d LTO_CLANG_FULL -e LTO_NONE || true
-          make -j$(nproc) O=out ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" Image.gz dtbs BSP_BUILD_DT_OVERLAY=y BSP_BUILD_FAMILY=qogirl6
-          scripts/config --file out/.config -d LTO_CLANG_THIN -d LTO_CLANG_FULL -e LTO_NONE || true
-          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 INSTALL_MOD_PATH=modules_out Image.gz dtbs
+          export PATH="/tmp/clang/bin:$PATH"
+          export CC="ccache clang"
+          export HOSTCC="ccache clang"
+          mkdir -p $RUNNER_TEMP/krn_tmp && TMPDIR=$RUNNER_TEMP/krn_tmp make -j4 O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-w -Wno-error" Image.gz
+          ccache -s
+
       - name: Package Artifacts
         run: |
-          mkdir -p dist/dtbs dist/modules
+          mkdir -p dist
           cp out/arch/arm64/boot/Image.gz dist/
-          find out/arch/arm64/boot/dts/ -type f \( -name "*.dtb" -o -name "*.dtbo" \) -exec cp {} dist/dtbs/ \; 2>/dev/null || true
-          find out/modules_out -name "*.ko" -exec cp {} dist/modules/ \; 2>/dev/null || true
-          ls -lh dist/ dist/dtbs/ | head -n 30
+          cp out/.config dist/config.txt
+
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: RMX3624-Official-5.15.178-LatestClang
-          path: dist/
+          path: dist/*
