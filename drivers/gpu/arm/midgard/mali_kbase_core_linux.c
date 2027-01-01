@@ -137,7 +137,7 @@
 #define KBASE_API_MIN(api_version) ((api_version >> 8) & 0xFFF)
 #define KBASE_API_MAJ(api_version) ((api_version >> 20) & 0xFFF)
 
-time64_t time[FAULT_KEYWORD_NUM] = {0};
+static time64_t time[FAULT_KEYWORD_NUM] = {0};
 const char fault_keyword[FAULT_KEYWORD_NUM][30] = {
 	{"DONE"},
 	{"TRANSLATION_FAULT"},
