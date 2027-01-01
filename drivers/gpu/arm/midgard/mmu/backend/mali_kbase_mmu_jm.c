@@ -31,7 +31,7 @@
 #include <mmu/mali_kbase_mmu_internal.h>
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-extern time64_t time[FAULT_KEYWORD_NUM];
+extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 void kbase_mmu_get_as_setup(struct kbase_mmu_table *mmut,

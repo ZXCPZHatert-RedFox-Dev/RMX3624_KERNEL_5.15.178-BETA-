@@ -30,7 +30,7 @@
 #include <backend/gpu/mali_kbase_js_internal.h>
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-extern time64_t time[FAULT_KEYWORD_NUM];
+extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 #if !MALI_USE_CSF

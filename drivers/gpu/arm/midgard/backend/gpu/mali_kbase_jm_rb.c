@@ -39,7 +39,7 @@
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
 #include <linux/string.h>
-extern time64_t time[FAULT_KEYWORD_NUM];
+extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 /* Return whether the specified ringbuffer is empty. HW access lock must be
