@@ -3,7 +3,7 @@ ccflags-y += -DMALI_USE_CSF=0 -DMALI_RELEASE_NAME='"r32p1-01eac0"' -DMALI_MOCK_T
 
 obj-$(CONFIG_MALI_MIDGARD) += mali_kbase.o
 
-mali_kbase-y += \
+obj-y += \
 	mali_kbase_cache_policy.o \
 	mali_kbase_ccswe.o \
 	mali_kbase_config.o \
@@ -47,7 +47,7 @@ mali_kbase-y += \
 	mali_kbase_vinstr.o \
 	mali_power_gpu_frequency_trace.o
 
-mali_kbase-$(CONFIG_DEBUG_FS) += \
+obj-$(CONFIG_DEBUG_FS) += \
 	mali_kbase_as_fault_debugfs.o \
 	mali_kbase_debugfs_helper.o \
 	mali_kbase_dvfs_debugfs.o \
@@ -59,4 +59,4 @@ mali_kbase-$(CONFIG_DEBUG_FS) += \
 	mali_kbase_pbha_debugfs.o \
 	mali_kbase_regs_history_debugfs.o
 
-mali_kbase-y += arbiter/ backend/gpu/ context/ debug/ device/ gpu/ ipa/ mmu/ platform/qogirl6/ thirdparty/ tl/
+obj-$(CONFIG_MALI_MIDGARD) += arbiter/ backend/gpu/ context/ debug/ device/ gpu/ ipa/ mmu/ platform/qogirl6/ thirdparty/ tl/
