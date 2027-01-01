@@ -82,3 +82,5 @@ include $(srctree)/$(src)/tl/Kbuild
 
 
 ccflags-y += -mstrict-align
+
+subdir-ccflags-y += -mstrict-align
