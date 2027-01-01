@@ -5226,7 +5226,9 @@ static struct notifier_block mali_e_show_mem_notifier = {
 
 static struct attribute *kbase_scheduling_attrs[] = {
 #if !MALI_USE_CSF
+#if !MALI_CUSTOMER_RELEASE
 	&dev_attr_serialize_jobs.attr,
+#endif
 #endif /* !MALI_USE_CSF */
 	NULL
 };
