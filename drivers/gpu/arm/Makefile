@@ -1,1 +1,1 @@
-obj-m += midgard/
+obj-y += midgard/
