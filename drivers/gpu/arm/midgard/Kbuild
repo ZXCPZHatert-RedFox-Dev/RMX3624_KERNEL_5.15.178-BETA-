@@ -79,3 +79,6 @@ include $(srctree)/$(src)/mmu/Kbuild
 include $(srctree)/$(src)/platform/qogirl6/Kbuild
 include $(srctree)/$(src)/thirdparty/Kbuild
 include $(srctree)/$(src)/tl/Kbuild
+
+ccflags-y += -fno-section-anchors
+ldflags-y += --no-check-sections
