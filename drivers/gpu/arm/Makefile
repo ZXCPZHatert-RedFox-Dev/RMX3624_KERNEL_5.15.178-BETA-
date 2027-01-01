@@ -1,1 +1,1 @@
-obj-$(CONFIG_MALI_MIDGARD) += midgard/
+obj-m += midgard/
