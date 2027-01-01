@@ -11,7 +11,6 @@ obj-y += \
 	mali_kbase_debug_job_fault.o \
 	mali_kbase_debug_mem_view.o \
 	mali_kbase_disjoint_events.o \
-	mali_kbase_dma_fence.o \
 	mali_kbase_dummy_job_wa.o \
 	mali_kbase_event.o \
 	mali_kbase_fence.o \
