@@ -39,7 +39,6 @@ obj-y += \
 	mali_kbase_pm.o \
 	mali_kbase_softjobs.o \
 	mali_kbase_strings.o \
-	mali_kbase_sync_android.o \
 	mali_kbase_sync_common.o \
 	mali_kbase_sync_file.o \
 	mali_kbase_trace_gpu_mem.o \
