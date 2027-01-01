@@ -1,7 +1,9 @@
 ccflags-y += -I$(srctree)/$(src) -I$(srctree)/$(src)/platform/qogirl6 -I$(srctree)/$(src)/ipa -I$(srctree)/$(src)/ipa/protected -I$(srctree)/$(src)/backend/gpu -I$(srctree)/$(src)/jm -I$(srctree)/$(src)/platform 
 ccflags-y += -DMALI_USE_CSF=0 -DMALI_RELEASE_NAME='"r32p1-01eac0"' -DMALI_MOCK_TEST=0 -DMALI_CUSTOMER_RELEASE=1 -DMALI_UNIT_TEST=0 -DMALI_KERNEL_TEST_API=0
 
-obj-y += \
+obj-$(CONFIG_MALI_MIDGARD) += mali_kbase.o
+
+mali_kbase-y += \
 	mali_kbase_cache_policy.o \
 	mali_kbase_ccswe.o \
 	mali_kbase_config.o \
@@ -45,7 +47,7 @@ obj-y += \
 	mali_kbase_vinstr.o \
 	mali_power_gpu_frequency_trace.o
 
-obj-$(CONFIG_DEBUG_FS) += \
+mali_kbase-$(CONFIG_DEBUG_FS) += \
 	mali_kbase_as_fault_debugfs.o \
 	mali_kbase_debugfs_helper.o \
 	mali_kbase_dvfs_debugfs.o \
@@ -57,4 +59,4 @@ obj-$(CONFIG_DEBUG_FS) += \
 	mali_kbase_pbha_debugfs.o \
 	mali_kbase_regs_history_debugfs.o
 
-obj-y += arbiter/ backend/gpu/ context/ debug/ device/ gpu/ ipa/ mmu/ platform/qogirl6/ thirdparty/ tl/
+mali_kbase-y += arbiter/ backend/gpu/ context/ debug/ device/ gpu/ ipa/ mmu/ platform/qogirl6/ thirdparty/ tl/
