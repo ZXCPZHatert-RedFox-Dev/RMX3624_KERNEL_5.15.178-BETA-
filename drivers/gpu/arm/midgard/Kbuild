@@ -59,4 +59,14 @@ obj-$(CONFIG_DEBUG_FS) += \
 	mali_kbase_pbha_debugfs.o \
 	mali_kbase_regs_history_debugfs.o
 
-obj-$(CONFIG_MALI_MIDGARD) += arbiter/ backend/gpu/ context/ debug/ device/ gpu/ ipa/ mmu/ platform/qogirl6/ thirdparty/ tl/
+include $(srctree)/$(src)/arbiter/Kbuild
+include $(srctree)/$(src)/backend/gpu/Kbuild
+include $(srctree)/$(src)/context/Kbuild
+include $(srctree)/$(src)/debug/Kbuild
+include $(srctree)/$(src)/device/Kbuild
+include $(srctree)/$(src)/gpu/Kbuild
+include $(srctree)/$(src)/ipa/Kbuild
+include $(srctree)/$(src)/mmu/Kbuild
+include $(srctree)/$(src)/platform/qogirl6/Kbuild
+include $(srctree)/$(src)/thirdparty/Kbuild
+include $(srctree)/$(src)/tl/Kbuild

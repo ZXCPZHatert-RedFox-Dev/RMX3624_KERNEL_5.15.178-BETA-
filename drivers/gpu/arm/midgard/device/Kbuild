@@ -18,16 +18,16 @@
 #
 #
 
-obj-y += \
+mali_kbase-y += \
     device/mali_kbase_device.o \
     device/mali_kbase_device_hw.o
 
 ifeq ($(CONFIG_MALI_CSF_SUPPORT),y)
-    obj-y += \
+    mali_kbase-y += \
         device/backend/mali_kbase_device_csf.o \
         device/backend/mali_kbase_device_hw_csf.o
 else
-    obj-y += \
+    mali_kbase-y += \
         device/backend/mali_kbase_device_jm.o \
         device/backend/mali_kbase_device_hw_jm.o
 endif

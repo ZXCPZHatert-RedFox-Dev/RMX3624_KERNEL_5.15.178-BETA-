@@ -13,4 +13,4 @@
 #
 
 
-obj-y += mali_kbase_config_qogirn6pro.o
+mali_kbase-y += mali_kbase_config_qogirn6pro.o
