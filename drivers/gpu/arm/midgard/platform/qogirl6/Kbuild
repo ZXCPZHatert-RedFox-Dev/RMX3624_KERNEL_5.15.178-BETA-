@@ -14,4 +14,4 @@ ccflags-y += -I$(srctree)/drivers/gpu/arm/midgard -I$(srctree)/drivers/gpu/arm/m
 #
 
 
-mali_kbase-y += mali_kbase_config_qogirl6.o
+mali_kbase-y += platform/qogirl6/mali_kbase_config_qogirl6.o
