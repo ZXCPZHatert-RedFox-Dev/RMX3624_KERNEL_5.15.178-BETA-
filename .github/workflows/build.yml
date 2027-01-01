@@ -123,8 +123,6 @@ jobs:
             -d KASAN \
             -d KASAN_HW_TAGS \
             -d KASAN_VMALLOC \
-            -d UBSAN \
-            -d FTRACE \
             -d LTO_CLANG_FULL \
             -d LTO \
             -e LTO_NONE \
