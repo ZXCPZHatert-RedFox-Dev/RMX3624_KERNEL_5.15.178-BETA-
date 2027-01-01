@@ -87,3 +87,6 @@ subdir-ccflags-y += -mstrict-align
 
 subdir-ccflags-y += -fdata-sections -ffunction-sections
 ccflags-y += -fdata-sections -ffunction-sections
+
+KBUILD_CFLAGS := $(filter-out -mno-strict-align,$(KBUILD_CFLAGS))
+subdir-ccflags-y += -mstrict-align
