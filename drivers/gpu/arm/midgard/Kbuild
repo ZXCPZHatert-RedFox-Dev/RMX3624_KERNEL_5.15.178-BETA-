@@ -1,3 +1,9 @@
+MALI_USE_CSF := 0
+MALI_CUSTOMER_RELEASE := 1
+MALI_UNIT_TEST := 0
+MALI_KERNEL_TEST_API := 0
+MALI_MOCK_TEST := 0
+
 ccflags-y += -I$(srctree)/$(src) -I$(srctree)/$(src)/platform/qogirl6 -I$(srctree)/$(src)/ipa -I$(srctree)/$(src)/ipa/protected -I$(srctree)/$(src)/backend/gpu -I$(srctree)/$(src)/jm -I$(srctree)/$(src)/platform 
 ccflags-y += -DMALI_USE_CSF=0 -DMALI_RELEASE_NAME='"r32p1-01eac0"' -DMALI_MOCK_TEST=0 -DMALI_CUSTOMER_RELEASE=1 -DMALI_UNIT_TEST=0 -DMALI_KERNEL_TEST_API=0
 
