@@ -30,7 +30,7 @@
 #include <backend/gpu/mali_kbase_js_internal.h>
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
+extern time64_t mali_fault_time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 #if !MALI_USE_CSF
@@ -204,7 +204,7 @@ static enum hrtimer_restart timer_callback(struct hrtimer *timer)
 							(unsigned long)ticks,
 							(unsigned long)ms);
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-					time[HARD_STOPPED] = seconds_right_now();
+					mali_fault_time[HARD_STOPPED] = seconds_right_now();
 #endif
 					kbase_job_slot_hardstop(atom->kctx, s,
 									atom);
@@ -245,7 +245,7 @@ static enum hrtimer_restart timer_callback(struct hrtimer *timer)
 							(unsigned long)ticks,
 							(unsigned long)ms);
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-					time[HARD_STOPPED] = seconds_right_now();
+					mali_fault_time[HARD_STOPPED] = seconds_right_now();
 #endif
 					kbase_job_slot_hardstop(atom->kctx, s,
 									atom);

@@ -29,7 +29,7 @@
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
 #include <linux/sunrpc/cache.h>
-extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
+extern time64_t mali_fault_time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 /**

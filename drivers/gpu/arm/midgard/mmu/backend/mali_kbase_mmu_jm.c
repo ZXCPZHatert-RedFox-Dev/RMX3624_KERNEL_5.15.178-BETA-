@@ -31,7 +31,7 @@
 #include <mmu/mali_kbase_mmu_internal.h>
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
+extern time64_t mali_fault_time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 void kbase_mmu_get_as_setup(struct kbase_mmu_table *mmut,
@@ -81,7 +81,7 @@ void kbase_gpu_report_bus_fault_and_kill(struct kbase_context *kctx,
 		exception_data,
 		kctx->pid);
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-    time[GPU_BUS_FAULT] = seconds_right_now();
+    mali_fault_time[GPU_BUS_FAULT] = seconds_right_now();
 #endif
 
 	/* switch to UNMAPPED mode, will abort all jobs and stop any hw counter
@@ -149,7 +149,7 @@ void kbase_mmu_report_fault_and_kill(struct kbase_context *kctx,
 		source_id,
 		kctx->pid);
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-	time[UNHANDLED_PAGE_FAULT] = seconds_right_now();
+	mali_fault_time[UNHANDLED_PAGE_FAULT] = seconds_right_now();
 #endif
 
 	/* hardware counters dump fault handling */

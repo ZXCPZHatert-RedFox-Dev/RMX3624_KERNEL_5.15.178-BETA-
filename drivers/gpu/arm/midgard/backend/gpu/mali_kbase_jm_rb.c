@@ -39,7 +39,7 @@
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
 #include <linux/string.h>
-extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
+extern time64_t mali_fault_time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 /* Return whether the specified ringbuffer is empty. HW access lock must be
@@ -1238,17 +1238,17 @@ void kbase_gpu_complete_hw(struct kbase_device *kbdev, int js,
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
 			now = seconds_right_now();
 			if(strcmp("DONE",fault_keyword) == 0)
-				time[DONE] = now;
+				mali_fault_time[DONE] = now;
 			if(strcmp("TRANSLATION_FAULT",fault_keyword) == 0)
-				time[TRANSLATION_FAULT] = now;
+				mali_fault_time[TRANSLATION_FAULT] = now;
 			if(strcmp("TERMINATED",fault_keyword) == 0)
-				time[TERMINATED] = now;
+				mali_fault_time[TERMINATED] = now;
 			if(strcmp("JOB_READ_FAULT",fault_keyword) == 0)
-				time[JOB_READ_FAULT] = now;
+				mali_fault_time[JOB_READ_FAULT] = now;
 			if(strcmp("DATA_INVALID_FAULT",fault_keyword) == 0)
-				time[DATA_INVALID_FAULT] = now;
+				mali_fault_time[DATA_INVALID_FAULT] = now;
 			if(strcmp("INSTR_INVALID_ENC",fault_keyword) == 0)
-				time[INSTR_INVALID_ENC] = now;
+				mali_fault_time[INSTR_INVALID_ENC] = now;
 #endif
 		}
 

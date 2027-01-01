@@ -42,7 +42,7 @@
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
 #include <linux/sunrpc/cache.h>
-extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
+extern time64_t mali_fault_time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 #if !MALI_USE_CSF
@@ -358,7 +358,7 @@ static void kbase_fence_debug_wait_timeout(struct kbase_jd_atom *katom)
 			 	info.name, fence->seqno, fence->ops->get_driver_name(fence),
 			 	fence->ops->get_timeline_name(fence), timeout_ms);
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-			time[FENCE_TIMEOUT] = seconds_right_now();
+			mali_fault_time[FENCE_TIMEOUT] = seconds_right_now();
 #endif
 		}
 #endif

@@ -45,7 +45,7 @@
 #include <mali_kbase_trace_gpu_mem.h>
 
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-extern time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
+extern time64_t mali_fault_time[FAULT_KEYWORD_NUM] __attribute__((aligned(64)));
 #endif
 
 /**
@@ -675,7 +675,7 @@ void kbase_mmu_page_fault_worker(struct work_struct *data)
 		kbase_mmu_report_fault_and_kill(kctx, faulting_as,
 				"Translation table bus fault", fault);
 #ifdef SPRD_SUPPORT_FAULT_KEYWORD
-        time[TRANSLATION_TABLE_BUS_FAULT] = seconds_right_now();
+        mali_fault_time[TRANSLATION_TABLE_BUS_FAULT] = seconds_right_now();
 #endif
 		goto fault_done;
 
@@ -1696,7 +1696,7 @@ static void kbase_mmu_flush_invalidate_noretain(struct kbase_context *kctx,
 		 */
 		dev_err(kbdev->dev, "Flush for GPU page table update did not complete. Issuing GPU soft-reset to recover\n");
 #ifdef SUPPORT_FAULT_KEYWORD
-        time[FLUSH_FAIL] = seconds_right_now();
+        mali_fault_time[FLUSH_FAIL] = seconds_right_now();
 #endif
 		if (err == -2) {
 			kbase_reset_gpu_silent(kbdev);

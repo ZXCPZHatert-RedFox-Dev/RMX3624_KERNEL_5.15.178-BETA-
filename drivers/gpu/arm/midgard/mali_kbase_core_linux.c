@@ -137,7 +137,7 @@
 #define KBASE_API_MIN(api_version) ((api_version >> 8) & 0xFFF)
 #define KBASE_API_MAJ(api_version) ((api_version >> 20) & 0xFFF)
 
-time64_t time[FAULT_KEYWORD_NUM] __attribute__((aligned(64), section(".data..read_mostly"))) = {0};
+time64_t mali_fault_time[FAULT_KEYWORD_NUM] __attribute__((aligned(64), section(".data..read_mostly"))) = {0};
 const char fault_keyword[FAULT_KEYWORD_NUM][30] = {
 	{"DONE"},
 	{"TRANSLATION_FAULT"},
@@ -2576,8 +2576,8 @@ static ssize_t show_fault_keyword(struct device *dev, struct device_attribute *a
 		return -ENODEV;
 
 	for (i = 0; i < FAULT_KEYWORD_NUM; i++) {
-		if(time[i] != 0) {
-			ret += scnprintf(buf + ret, PAGE_SIZE - ret, "fault keywrd : %s, %ld\n", fault_keyword[i], time[i]);
+		if(mali_fault_time[i] != 0) {
+			ret += scnprintf(buf + ret, PAGE_SIZE - ret, "fault keywrd : %s, %ld\n", fault_keyword[i], mali_fault_time[i]);
 	    }
 	}
 
