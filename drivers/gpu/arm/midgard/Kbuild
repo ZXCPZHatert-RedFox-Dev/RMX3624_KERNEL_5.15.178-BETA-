@@ -52,7 +52,6 @@ obj-$(CONFIG_DEBUG_FS) += \
 	mali_kbase_gpu_memory_debugfs.o \
 	mali_kbase_gpu_stats_debugfs.o \
 	mali_kbase_gpu_utilisation_debugfs.o \
-	mali_kbase_hwcnt_backend_jm_debugfs.o \
 	mali_kbase_mem_pool_debugfs.o \
 	mali_kbase_mem_profile_debugfs.o \
 	mali_kbase_pbha_debugfs.o \
