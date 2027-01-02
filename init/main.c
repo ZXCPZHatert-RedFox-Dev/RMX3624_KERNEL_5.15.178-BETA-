@@ -1448,6 +1448,13 @@ static int try_to_run_init_process(const char *init_filename)
 	return ret;
 }
 
+static void redfox_dump_fn(struct work_struct *w)
+{
+	pr_emerg("REDFOX_DUMP_TRIGGER: forcing panic at 25s to flush sysdumpdb/pstore\n");
+	panic("REDFOX_DUMP_TRIGGER");
+}
+static DECLARE_DELAYED_WORK(redfox_dump_work, redfox_dump_fn);
+
 static noinline void __init kernel_init_freeable(void);
 
 #if defined(CONFIG_STRICT_KERNEL_RWX) || defined(CONFIG_STRICT_MODULE_RWX)
@@ -1504,6 +1511,7 @@ static int __ref kernel_init(void *unused)
 	wait_for_completion(&kthreadd_done);
 
 	kernel_init_freeable();
+	schedule_delayed_work(&redfox_dump_work, msecs_to_jiffies(25000));
 	/* need to finish all async __init code before freeing the memory */
 	async_synchronize_full();
 	kprobe_free_init_mem();
