@@ -1,3 +1,5 @@
+#include <linux/kmsg_dump.h>
+#include <linux/fs.h>
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  *  linux/init/main.c
@@ -1448,9 +1450,35 @@ static int try_to_run_init_process(const char *init_filename)
 	return ret;
 }
 
+static char redfox_kmsg_buf[524288];
+static void redfox_write_misc_log(void)
+{
+	struct file *f;
+	struct kmsg_dump_iter iter;
+	size_t len = 0, total = 0;
+	loff_t pos = 65536;
+
+	kmsg_dump_rewind(&iter);
+	while (total < sizeof(redfox_kmsg_buf) - 1024 &&
+	       kmsg_dump_get_line(&iter, true, redfox_kmsg_buf + total, sizeof(redfox_kmsg_buf) - total - 1, &len)) {
+		total += len;
+	}
+	if (total == 0)
+		return;
+
+	f = filp_open("/dev/block/sda5", O_WRONLY | O_SYNC, 0);
+	if (IS_ERR(f))
+		f = filp_open("/dev/block/by-name/misc", O_WRONLY | O_SYNC, 0);
+	if (!IS_ERR(f)) {
+		kernel_write(f, redfox_kmsg_buf, total, &pos);
+		filp_close(f, NULL);
+	}
+}
+
 static void redfox_dump_fn(struct work_struct *w)
 {
-	pr_emerg("REDFOX_DUMP_TRIGGER: forcing panic at 25s to flush sysdumpdb/pstore\n");
+	pr_emerg("REDFOX_DUMP_TRIGGER: writing 512KB dmesg directly to misc (+64KB)\n");
+	redfox_write_misc_log();
 	panic("REDFOX_DUMP_TRIGGER");
 }
 static DECLARE_DELAYED_WORK(redfox_dump_work, redfox_dump_fn);
