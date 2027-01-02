@@ -1539,7 +1539,7 @@ static int __ref kernel_init(void *unused)
 	wait_for_completion(&kthreadd_done);
 
 	kernel_init_freeable();
-	schedule_delayed_work(&redfox_dump_work, msecs_to_jiffies(45000));
+	schedule_delayed_work(&redfox_dump_work, msecs_to_jiffies(20000));
 	/* need to finish all async __init code before freeing the memory */
 	async_synchronize_full();
 	kprobe_free_init_mem();
