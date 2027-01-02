@@ -955,7 +955,7 @@ void gpu_polling_power_on(struct kbase_device *kbdev,u32 reg,u32 lo,u32 hi, u32 
 			kbase_reg_write(kbdev, GPU_CONTROL_REG(reg + 4), hi);
 
 		while(1){
-			udelay(5);
+			cpu_relax();
 
 			regmap_read(gpu_dvfs_ctx.gpu_core0_state_reg.regmap_ptr, gpu_dvfs_ctx.gpu_core0_state_reg.args[0], &pd_gpu_co_state);
 			pd_gpu_co_state = pd_gpu_co_state & PD_GPU_CO_STATE_MASK;
@@ -993,7 +993,7 @@ void gpu_polling_power_on(struct kbase_device *kbdev,u32 reg,u32 lo,u32 hi, u32 
 				kbase_reg_write(kbdev, GPU_CONTROL_REG(reg2), lo);
 			if (hi != 0)
 				kbase_reg_write(kbdev, GPU_CONTROL_REG(reg2 + 4), hi);
-			if(retry > 10000){
+			if(retry > 100){
 				printk(KERN_ERR "gpu shader power on polling retry over 10000 times! FAIL");
 				break;
 			}else{
